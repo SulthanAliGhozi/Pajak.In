@@ -221,8 +221,8 @@
         gap: 0.5rem;
         min-height: 44px;
         padding: 0.625rem 1.25rem;
-        background-color: #E6E8EA;
-        color: #191C1E;
+        background-color: #BA1A1A;
+        color: #D8DADC;
         font-weight: 600;
         font-size: 0.875rem;
         border-radius: 9999px;
@@ -231,7 +231,7 @@
     }
 
     .civic-btn-tonal:hover:not(:disabled) {
-        background-color: #DBE4E5;
+        background-color: #93000A;
     }
 
     .civic-btn-danger {
