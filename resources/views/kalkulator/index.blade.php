@@ -6,7 +6,7 @@
     @php
         $isGuest = !auth()->check();
         $formInput = $input ?? [];
-        $currentProv = old('provinsi', $formInput['provinsi'] ?? '');
+        $currentProv = old('provinsi', $formInput['provinsi'] ?? request('provinsi', ''));
         $currentJenis = old('jenis_kendaraan', $formInput['jenis_kendaraan'] ?? 'motor');
         $currentEntitas = old('jenis_entitas', $formInput['jenis_entitas'] ?? 'pribadi');
         $currentUrutan = (int) old('urutan_kepemilikan', $formInput['urutan_kepemilikan'] ?? 1);
