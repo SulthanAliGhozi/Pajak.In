@@ -12,102 +12,113 @@
         $njkbDiff = (float) $kendaraan->njkb - $refNjkbValue;
     @endphp
 
-    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-            <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-2xl font-bold tracking-tight text-[#0F172A]">Pemeriksaan {{ $kendaraan->plat_nomor }}</h1>
-                <x-status-badge :status="$kendaraan->status_verifikasi" />
-            </div>
-            <p class="mt-1 text-sm text-[#475569]">
-                {{ $kendaraan->merek }} {{ $kendaraan->model_kendaraan }} ({{ $kendaraan->tahun_pembuatan }}) | {{ $kendaraan->provinsi }}
-            </p>
-        </div>
-        <a href="{{ route('petugas.verifikasi.index') }}" class="civic-btn-secondary shrink-0">
-            Kembali ke Daftar Verifikasi
+    <div class="mb-6">
+        <a href="{{ route('petugas.verifikasi.index') }}" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#003A3E] hover:underline underline-offset-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Kembali ke Daftar Verifikasi</span>
         </a>
+        <div class="mt-1 flex flex-wrap items-center gap-3">
+            <h1 class="font-mono text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">{{ $kendaraan->plat_nomor }}</h1>
+            <x-status-badge :status="$kendaraan->status_verifikasi" />
+        </div>
+        <p class="mt-1 text-sm text-[#404849]">
+            {{ $kendaraan->merek }} {{ $kendaraan->model_kendaraan }} ({{ $kendaraan->tahun_pembuatan }}) &middot; {{ $kendaraan->provinsi }}
+        </p>
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
         <div class="space-y-6 lg:col-span-7">
-            <section aria-labelledby="identitas-wp-heading" class="civic-card p-5 sm:p-6">
-                <h2 id="identitas-wp-heading" class="text-base font-bold text-[#0F2942]">Identitas Wajib Pajak</h2>
+            <section aria-labelledby="identitas-wp-heading" class="stitch-card p-6">
+                <h2 id="identitas-wp-heading" class="font-headline text-xl font-bold text-[#191C1E]">Identitas Wajib Pajak</h2>
                 <dl class="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-medium text-[#475569]">Nama Pemilik / Badan Usaha</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A]">{{ $owner?->name ?? '-' }}</dd>
+                        <dt class="text-xs text-[#404849]">Nama Lengkap / Badan Usaha</dt>
+                        <dd class="mt-0.5 font-semibold text-[#191C1E]">{{ $owner?->name ?? '-' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-medium text-[#475569]">Jenis Entitas</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A]">
-                            {{ $ownerProfile?->jenis_entitas === 'usaha' ? 'Badan Usaha' : 'Wajib Pajak Pribadi' }}
+                        <dt class="text-xs text-[#404849]">NIK / NPWP</dt>
+                        <dd class="mt-0.5 font-mono text-xs font-bold text-[#191C1E] tabular-nums">{{ $ownerProfile?->nik_npwp ?? '-' }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-[#404849]">Jenis Wajib Pajak</dt>
+                        <dd class="mt-0.5 font-semibold text-[#191C1E]">
+                            {{ $ownerProfile?->jenis_entitas === 'usaha' ? 'Badan Usaha' : 'Pribadi' }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-medium text-[#475569]">NIK / NPWP</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A] tabular-nums">{{ $ownerProfile?->nik_npwp ?? '-' }}</dd>
-                    </div>
-                    <div>
-                        <dt class="text-xs font-medium text-[#475569]">Kontak</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A]">{{ $owner?->email }} | {{ $ownerProfile?->no_telepon ?? '-' }}</dd>
+                        <dt class="text-xs text-[#404849]">Kontak</dt>
+                        <dd class="mt-0.5 font-semibold text-[#191C1E]">{{ $owner?->email }} &middot; {{ $ownerProfile?->no_telepon ?? '-' }}</dd>
                     </div>
                     <div class="sm:col-span-2">
-                        <dt class="text-xs font-medium text-[#475569]">Alamat Domisili</dt>
-                        <dd class="mt-0.5 text-[#0F172A]">
+                        <dt class="text-xs text-[#404849]">Alamat Domisili</dt>
+                        <dd class="mt-0.5 text-[#191C1E]">
                             {{ $ownerProfile?->alamat ?? '-' }}, {{ $ownerProfile?->kota ?? '' }} ({{ $ownerProfile?->provinsi ?? '' }})
                         </dd>
                     </div>
                 </dl>
             </section>
 
-            <section aria-labelledby="njkb-compare-heading" class="civic-card p-5 sm:p-6">
-                <h2 id="njkb-compare-heading" class="text-base font-bold text-[#0F2942]">Spesifikasi Kendaraan & Referensi NJKB</h2>
-                <dl class="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
+            <section aria-labelledby="njkb-compare-heading" class="stitch-card p-6">
+                <h2 id="njkb-compare-heading" class="font-headline text-xl font-bold text-[#191C1E]">Spesifikasi &amp; Perbandingan NJKB</h2>
+                <dl class="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
                     <div>
-                        <dt class="text-xs font-medium text-[#475569]">Jenis / CC / Urutan</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A]">
-                            {{ ucfirst($kendaraan->jenis_kendaraan) }}, {{ $kendaraan->kapasitas_cc }} cc, Kepemilikan ke-{{ $kendaraan->urutan_kepemilikan }}
-                        </dd>
+                        <dt class="text-xs text-[#404849]">Jenis</dt>
+                        <dd class="mt-0.5 font-semibold text-[#191C1E]">{{ $kendaraan->jenis_kendaraan === 'mobil' ? 'Mobil' : 'Sepeda Motor' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-medium text-[#475569]">Jatuh Tempo STNK</dt>
-                        <dd class="mt-0.5 font-semibold text-[#0F172A]">{{ $kendaraan->jatuh_tempo_stnk?->format('d/m/Y') }}</dd>
+                        <dt class="text-xs text-[#404849]">Kapasitas Mesin</dt>
+                        <dd class="mt-0.5 font-mono font-bold text-[#191C1E]">{{ number_format((int) $kendaraan->kapasitas_cc, 0, ',', '.') }} cc</dd>
                     </div>
-                    <div class="rounded border border-[#E2E8F0] bg-[#F4F6F9] p-3">
-                        <dt class="text-xs font-medium text-[#475569]">NJKB Diajukan Wajib Pajak</dt>
-                        <dd class="mt-1 text-base font-bold text-[#0F172A] tabular-nums">
+                    <div>
+                        <dt class="text-xs text-[#404849]">Kepemilikan / Tempo</dt>
+                        <dd class="mt-0.5 font-semibold text-[#191C1E]">Ke-{{ $kendaraan->urutan_kepemilikan }} &middot; {{ $kendaraan->jatuh_tempo_stnk?->format('d/m/Y') }}</dd>
+                    </div>
+                </dl>
+
+                <dl class="mt-5 grid grid-cols-1 gap-4 rounded-2xl bg-[#F2F4F6] p-4 sm:grid-cols-3">
+                    <div>
+                        <dt class="text-xs text-[#404849]">NJKB Diajukan</dt>
+                        <dd class="mt-1 font-mono text-sm font-bold text-[#191C1E] tabular-nums">
                             Rp {{ number_format((float) $kendaraan->njkb, 0, ',', '.') }}
                         </dd>
                     </div>
-                    <div class="rounded border border-[#E2E8F0] bg-[#F4F6F9] p-3">
-                        <dt class="text-xs font-medium text-[#475569]">Estimasi NJKB Referensi</dt>
-                        <dd class="mt-1 text-base font-bold text-[#0F2942] tabular-nums">
+                    <div>
+                        <dt class="text-xs text-[#404849]">Referensi Samsat</dt>
+                        <dd class="mt-1 font-mono text-sm font-bold text-[#003A3E] tabular-nums">
                             @if ($refNjkbValue > 0)
                                 Rp {{ number_format($refNjkbValue, 0, ',', '.') }}
                             @else
                                 Tidak tersedia
                             @endif
                         </dd>
-                        @if ($refNjkbValue > 0)
-                            <p class="mt-1 text-xs text-[#475569] tabular-nums">
-                                Selisih pengajuan: {{ $njkbDiff >= 0 ? '+' : '' }}Rp {{ number_format($njkbDiff, 0, ',', '.') }}
-                            </p>
-                        @endif
+                    </div>
+                    <div>
+                        <dt class="text-xs text-[#404849]">Selisih</dt>
+                        <dd class="mt-1 font-mono text-sm font-bold {{ $njkbDiff != 0 ? 'text-[#B45309]' : 'text-[#15803D]' }} tabular-nums">
+                            @if ($refNjkbValue > 0)
+                                {{ $njkbDiff >= 0 ? '+' : '' }}Rp {{ number_format($njkbDiff, 0, ',', '.') }}
+                            @else
+                                -
+                            @endif
+                        </dd>
                     </div>
                 </dl>
             </section>
 
-            <section aria-labelledby="berkas-privat-heading" class="civic-card p-5 sm:p-6">
-                <h2 id="berkas-privat-heading" class="text-base font-bold text-[#0F2942]">Pemeriksaan Berkas KTP & STNK</h2>
+            <section aria-labelledby="berkas-privat-heading" class="stitch-card p-6">
+                <h2 id="berkas-privat-heading" class="font-headline text-xl font-bold text-[#191C1E]">Pratinjau Berkas Dokumen</h2>
                 @if ($kendaraan->berkas->isEmpty())
-                    <p class="mt-3 text-sm text-[#991B1B]">Tidak ditemukan berkas terunggah untuk pengajuan kendaraan ini.</p>
+                    <p class="mt-3 text-sm text-[#BA1A1A]">Tidak ditemukan berkas terunggah untuk pengajuan kendaraan ini.</p>
                 @else
-                    <div class="mt-4 space-y-5">
+                    <div class="mt-4 space-y-4">
                         @foreach ($kendaraan->berkas as $b)
-                            <div class="rounded-md border border-[#E2E8F0] p-4">
+                            <div class="stitch-panel p-4">
                                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                     <div>
-                                        <p class="text-sm font-bold text-[#0F172A]">{{ strtoupper($b->jenis_berkas) }}: {{ $b->original_name }}</p>
-                                        <p class="text-xs text-[#475569]">{{ $b->mime_type }} | {{ number_format($b->size_bytes / 1024, 1) }} KB</p>
+                                        <p class="text-sm font-bold text-[#191C1E]">{{ strtoupper($b->jenis_berkas) }} &middot; {{ $b->original_name }}</p>
+                                        <p class="text-xs text-[#404849]">{{ $b->mime_type }} &middot; {{ number_format($b->size_bytes / 1024, 1) }} KB</p>
                                     </div>
                                     <a href="{{ route('berkas.show', $b) }}" target="_blank" rel="noopener" class="civic-btn-secondary shrink-0 text-xs">
                                         Buka Berkas
@@ -120,7 +131,7 @@
                                             alt="Pratinjau dokumen {{ strtoupper($b->jenis_berkas) }} {{ $kendaraan->plat_nomor }}"
                                             width="640"
                                             height="360"
-                                            class="max-h-64 w-full rounded border border-[#E2E8F0] bg-[#F4F6F9] object-contain"
+                                            class="max-h-64 w-full rounded-xl border border-[#D8DADC] bg-white object-contain"
                                         >
                                     @else
                                         <iframe
@@ -128,7 +139,7 @@
                                             title="Pratinjau PDF {{ strtoupper($b->jenis_berkas) }} {{ $kendaraan->plat_nomor }}"
                                             width="640"
                                             height="280"
-                                            class="h-64 w-full rounded border border-[#E2E8F0] bg-[#F4F6F9]"
+                                            class="h-64 w-full rounded-xl border border-[#D8DADC] bg-white"
                                         ></iframe>
                                     @endif
                                 </div>

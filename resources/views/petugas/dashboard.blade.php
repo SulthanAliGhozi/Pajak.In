@@ -16,80 +16,84 @@
 
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-[#0F172A]">Antrean Verifikasi Petugas</h1>
-            <p class="mt-1 text-sm text-[#475569]">
-                Periksa kelengkapan berkas KTP/STNK dan kesesuaian NJKB pengajuan kendaraan yang menunggu persetujuan.
+            <h1 class="font-headline text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">Antrean Verifikasi Samsat</h1>
+            <p class="mt-1 text-sm text-[#404849]">
+                Pantau pengajuan kendaraan baru, periksa keabsahan berkas, dan terbitkan tagihan PKB.
             </p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-            <a href="{{ route('petugas.verifikasi.index', ['status' => 'pending']) }}" class="civic-btn-primary">
-                Semua Antrean
-            </a>
             <a href="{{ route('petugas.tagihan.index') }}" class="civic-btn-secondary">
                 Pantau Tagihan
+            </a>
+            <a href="{{ route('petugas.verifikasi.index', ['status' => 'pending']) }}" class="civic-btn-primary">
+                Semua Antrean
             </a>
         </div>
     </div>
 
-    <section aria-label="Ringkasan verifikasi" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <div class="civic-card p-4">
-            <p class="text-xs font-medium text-[#475569]">Menunggu Verifikasi</p>
-            <p class="mt-1 text-2xl font-bold text-[#92400E] tabular-nums">{{ $pendingCount }}</p>
+    <section aria-label="Ringkasan verifikasi" class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="stitch-card p-5">
+            <p class="text-xs font-medium text-[#404849]">Menunggu Verifikasi</p>
+            <p class="mt-2 font-mono text-2xl font-bold text-[#B45309] tabular-nums">{{ $pendingCount }}</p>
         </div>
-        <div class="civic-card p-4">
-            <p class="text-xs font-medium text-[#475569]">Kendaraan Disetujui</p>
-            <p class="mt-1 text-2xl font-bold text-[#065F46] tabular-nums">{{ $approvedCount }}</p>
+        <div class="stitch-card p-5">
+            <p class="text-xs font-medium text-[#404849]">Disetujui</p>
+            <p class="mt-2 font-mono text-2xl font-bold text-[#15803D] tabular-nums">{{ $approvedCount }}</p>
         </div>
-        <div class="civic-card p-4">
-            <p class="text-xs font-medium text-[#475569]">Pengajuan Ditolak</p>
-            <p class="mt-1 text-2xl font-bold text-[#991B1B] tabular-nums">{{ $rejectedCount }}</p>
+        <div class="stitch-card p-5">
+            <p class="text-xs font-medium text-[#404849]">Ditolak</p>
+            <p class="mt-2 font-mono text-2xl font-bold text-[#BA1A1A] tabular-nums">{{ $rejectedCount }}</p>
         </div>
-        <div class="civic-card p-4">
-            <p class="text-xs font-medium text-[#475569]">Tagihan Lunas</p>
-            <p class="mt-1 text-2xl font-bold text-[#0F2942] tabular-nums">{{ $lunasCount }}</p>
+        <div class="stitch-card p-5">
+            <p class="text-xs font-medium text-[#404849]">Tagihan Lunas</p>
+            <p class="mt-2 font-mono text-2xl font-bold text-[#003A3E] tabular-nums">{{ $lunasCount }}</p>
         </div>
     </section>
 
     <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        <section aria-labelledby="antrean-pending-heading" class="lg:col-span-8">
-            <div class="mb-3 flex items-center justify-between gap-2">
-                <h2 id="antrean-pending-heading" class="text-lg font-bold text-[#0F172A]">Pengajuan Menunggu Verifikasi</h2>
-                <a href="{{ route('petugas.verifikasi.index', ['status' => 'pending']) }}" class="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#047857] hover:underline">
-                    Lihat Lengkap
+        <section aria-labelledby="antrean-pending-heading" class="stitch-card p-6 lg:col-span-8">
+            <div class="mb-4 flex items-center justify-between gap-2">
+                <h2 id="antrean-pending-heading" class="font-headline text-xl font-bold text-[#191C1E]">Pengajuan Menunggu Verifikasi</h2>
+                <a href="{{ route('petugas.verifikasi.index', ['status' => 'pending']) }}" class="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#003A3E] hover:underline underline-offset-4">
+                    Lihat Semua
                 </a>
             </div>
 
             @if ($pendingItems->isEmpty())
-                <x-empty-state
-                    title="Antrean verifikasi kosong"
-                    description="Tidak ada kendaraan dengan status menunggu verifikasi saat ini. Periksa daftar kendaraan terverifikasi atau tagihan aktif."
-                    :action-href="route('petugas.verifikasi.index', ['status' => 'all'])"
-                    action-label="Lihat Semua Kendaraan"
-                />
+                <div class="stitch-panel p-6 text-center">
+                    <p class="font-headline text-base font-semibold text-[#191C1E]">Antrean verifikasi kosong</p>
+                    <p class="mt-1 text-xs text-[#404849]">
+                        Tidak ada kendaraan menunggu verifikasi saat ini. Periksa daftar kendaraan terverifikasi atau pantau tagihan.
+                    </p>
+                    <div class="mt-4">
+                        <a href="{{ route('petugas.verifikasi.index', ['status' => 'all']) }}" class="civic-btn-secondary text-xs">
+                            Lihat Semua Kendaraan
+                        </a>
+                    </div>
+                </div>
             @else
                 <div class="space-y-3">
                     @foreach ($pendingItems as $k)
-                        <article class="civic-card p-4 sm:p-5">
+                        <article class="stitch-panel p-4 sm:p-5">
                             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <h3 class="text-base font-bold text-[#0F2942]">{{ $k->plat_nomor }}</h3>
+                                        <span class="plate-code text-sm">{{ $k->plat_nomor }}</span>
                                         <x-status-badge :status="$k->status_verifikasi" />
                                         @if ($k->user?->profile)
                                             <x-status-badge :status="$k->user->profile->jenis_entitas" />
                                         @endif
                                     </div>
-                                    <p class="mt-1 text-sm font-medium text-[#0F172A]">
-                                        {{ $k->merek }} {{ $k->model_kendaraan }} ({{ $k->tahun_pembuatan }}, {{ $k->kapasitas_cc }} cc)
+                                    <p class="mt-1.5 text-sm font-medium text-[#191C1E]">
+                                        {{ $k->merek }} {{ $k->model_kendaraan }} ({{ $k->tahun_pembuatan }}) &middot; {{ $k->user?->name ?? '-' }}
                                     </p>
-                                    <p class="mt-1 text-xs text-[#475569]">
-                                        Pemilik: <strong class="text-[#0F172A]">{{ $k->user?->name ?? '-' }}</strong> |
-                                        Provinsi: {{ $k->provinsi }} |
-                                        NJKB Diajukan: <strong class="text-[#0F172A] tabular-nums">Rp {{ number_format((float) $k->njkb, 0, ',', '.') }}</strong>
+                                    <p class="mt-1 text-xs text-[#404849]">
+                                        NJKB Diajukan: <span class="font-mono font-bold text-[#191C1E]">Rp {{ number_format((float) $k->njkb, 0, ',', '.') }}</span> &middot;
+                                        {{ $k->provinsi }}
                                     </p>
                                 </div>
-                                <a href="{{ route('petugas.verifikasi.show', $k) }}" class="civic-btn-primary shrink-0 text-sm">
-                                    Periksa & Verifikasi
+                                <a href="{{ route('petugas.verifikasi.show', $k) }}" class="civic-btn-primary shrink-0 text-xs">
+                                    Periksa &amp; Verifikasi
                                 </a>
                             </div>
                         </article>
@@ -98,22 +102,27 @@
             @endif
         </section>
 
-        <section aria-labelledby="riwayat-verifikasi-heading" class="lg:col-span-4">
-            <h2 id="riwayat-verifikasi-heading" class="mb-3 text-lg font-bold text-[#0F172A]">Verifikasi Terbaru</h2>
+        <section aria-labelledby="riwayat-verifikasi-heading" class="stitch-card p-6 lg:col-span-4">
+            <div class="mb-4 flex items-center justify-between gap-2">
+                <h2 id="riwayat-verifikasi-heading" class="font-headline text-xl font-bold text-[#191C1E]">Verifikasi Terbaru</h2>
+                <a href="{{ route('petugas.verifikasi.index', ['status' => 'all']) }}" class="inline-flex min-h-[44px] items-center text-sm font-semibold text-[#003A3E] hover:underline underline-offset-4">
+                    Riwayat
+                </a>
+            </div>
             @if ($recentItems->isEmpty())
-                <div class="civic-card p-5 text-sm text-[#475569]">
+                <div class="stitch-panel p-5 text-sm text-[#404849]">
                     Belum ada riwayat verifikasi kendaraan yang tercatat.
                 </div>
             @else
-                <div class="civic-card divide-y divide-[#E2E8F0]">
+                <div class="space-y-2.5">
                     @foreach ($recentItems as $rv)
-                        <div class="flex items-center justify-between gap-3 p-4">
+                        <div class="stitch-panel flex items-center justify-between gap-3 px-4 py-3.5">
                             <div class="min-w-0">
-                                <a href="{{ route('petugas.verifikasi.show', $rv) }}" class="font-bold text-[#0F2942] hover:underline">
+                                <a href="{{ route('petugas.verifikasi.show', $rv) }}" class="plate-code text-sm hover:underline underline-offset-4">
                                     {{ $rv->plat_nomor }}
                                 </a>
-                                <p class="truncate text-xs text-[#475569]">
-                                    {{ $rv->user?->name ?? '-' }} | {{ $rv->verified_at?->format('d/m/Y H:i') ?? $rv->updated_at?->format('d/m/Y H:i') }}
+                                <p class="mt-0.5 truncate text-xs text-[#404849]">
+                                    {{ $rv->merek }} {{ $rv->model_kendaraan }} &middot; {{ $rv->user?->name ?? '-' }}
                                 </p>
                             </div>
                             <x-status-badge :status="$rv->status_verifikasi" />

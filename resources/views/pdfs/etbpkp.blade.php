@@ -5,169 +5,502 @@
     <title>e-TBPKP {{ $pembayaran->no_etbpkp }}</title>
     <style>
         @page {
-            margin: 24px 28px;
+            size: A4 portrait;
+            margin: 13mm 15mm 13mm 15mm;
         }
         body {
             font-family: DejaVu Sans, sans-serif;
-            font-size: 11px;
-            line-height: 1.45;
-            color: #0F172A;
+            font-size: 9pt;
+            line-height: 1.38;
+            color: #111111;
             margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
         }
-        .header-bar {
-            background-color: #0F2942;
-            color: #FFFFFF;
-            padding: 16px 18px;
-            border-bottom: 4px solid #047857;
-            margin-bottom: 18px;
+        .mono {
+            font-family: DejaVu Sans Mono, monospace;
         }
-        .header-brand {
-            font-size: 10px;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #CBD5E1;
-            margin: 0 0 4px 0;
+        .serif {
+            font-family: DejaVu Serif, serif;
         }
-        .header-title {
-            font-size: 15px;
-            font-weight: bold;
-            margin: 0;
-        }
-        .header-meta {
-            font-size: 11px;
-            margin: 6px 0 0 0;
-            color: #E2E8F0;
-        }
-        .status-box {
-            border: 1.5px solid #065F46;
-            background-color: #D1FAE5;
-            color: #065F46;
-            padding: 8px 12px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-bottom: 16px;
-        }
-        .section-title {
-            font-size: 12px;
-            font-weight: bold;
-            color: #0F2942;
-            margin: 0 0 8px 0;
-            padding-bottom: 4px;
-            border-bottom: 1px solid #CBD5E1;
-        }
-        table {
+
+        /* Kop Dokumen Resmi Hitam-Putih */
+        .kop-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 16px;
+            margin-bottom: 6px;
         }
-        th, td {
-            border: 1px solid #CBD5E1;
-            padding: 7px 10px;
-            text-align: left;
+        .kop-table td {
+            border: none;
+            padding: 0;
             vertical-align: top;
         }
-        th {
-            background-color: #F4F6F9;
-            color: #0F2942;
+        .kop-portal {
+            font-size: 8.5pt;
             font-weight: bold;
-            width: 36%;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #111111;
+            margin: 0 0 2px 0;
         }
-        .amount {
+        .kop-sub {
+            font-size: 8pt;
+            color: #444444;
+            margin: 0;
+        }
+        .kop-form-box {
+            border: 1px solid #111111;
+            padding: 4px 8px;
+            text-align: center;
+            font-size: 7.5pt;
+            line-height: 1.3;
+        }
+        .kop-form-code {
+            font-family: DejaVu Sans Mono, monospace;
+            font-weight: bold;
+            font-size: 9pt;
+            display: block;
+            margin-top: 1px;
+        }
+        .double-rule {
+            border-top: 2.2pt solid #111111;
+            border-bottom: 0.75pt solid #111111;
+            height: 2.5pt;
+            margin: 8px 0 12px 0;
+        }
+
+        .doc-title-block {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .doc-title {
+            font-family: DejaVu Serif, serif;
+            font-size: 13pt;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            margin: 0;
+            color: #000000;
+        }
+        .doc-subtitle {
+            font-size: 8.5pt;
+            color: #444444;
+            margin: 3px 0 0 0;
+        }
+
+        /* Strip Metadata 4 Kolom */
+        .meta-strip {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+            border: 1px solid #111111;
+        }
+        .meta-strip td {
+            border: 1px solid #111111;
+            padding: 6px 8px;
+            vertical-align: top;
+            width: 25%;
+        }
+        .meta-label {
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #444444;
+            margin: 0 0 2px 0;
+        }
+        .meta-value {
+            font-family: DejaVu Sans Mono, monospace;
+            font-size: 8.5pt;
+            font-weight: bold;
+            color: #000000;
+            margin: 0;
+        }
+
+        /* Dua Kolom Arsip (Wajib Pajak & Kendaraan) */
+        .two-col {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+        }
+        .two-col > tbody > tr > td {
+            border: 1px solid #111111;
+            padding: 0;
+            vertical-align: top;
+            width: 50%;
+        }
+        .col-head {
+            background-color: #F2F2F0;
+            border-bottom: 1px solid #111111;
+            padding: 5px 9px;
+            font-size: 8pt;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #000000;
+        }
+        .kv-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .kv-table td {
+            border: none;
+            border-bottom: 0.5pt solid #D4D4D0;
+            padding: 5px 9px;
+            font-size: 8.5pt;
+            vertical-align: top;
+        }
+        .kv-table tr:last-child td {
+            border-bottom: none;
+        }
+        .kv-key {
+            width: 39%;
+            color: #444444;
+        }
+        .kv-val {
+            width: 61%;
+            color: #000000;
+            font-weight: normal;
+        }
+        .plate-box {
+            display: inline-block;
+            border: 1.5pt solid #111111;
+            padding: 2px 8px;
+            font-family: DejaVu Sans Mono, monospace;
+            font-size: 10pt;
+            font-weight: bold;
+            letter-spacing: 0.06em;
+            color: #000000;
+        }
+
+        /* Bagian C: Tabel Keuangan Resmi */
+        .section-heading {
+            font-size: 8.5pt;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #000000;
+            margin: 0 0 6px 0;
+        }
+        .ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 11px;
+            border: 1px solid #111111;
+        }
+        .ledger-table th {
+            background-color: #F2F2F0;
+            border: 1px solid #111111;
+            padding: 5.5px 8px;
+            font-size: 8pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-align: left;
+            color: #000000;
+        }
+        .ledger-table td {
+            border-left: 1px solid #111111;
+            border-right: 1px solid #111111;
+            border-bottom: 0.5pt solid #CCCCCC;
+            padding: 5.5px 8px;
+            font-size: 8.8pt;
+            vertical-align: top;
+        }
+        .ledger-table th.num,
+        .ledger-table td.num {
             text-align: right;
-            font-weight: bold;
+            font-family: DejaVu Sans Mono, monospace;
+            white-space: nowrap;
         }
-        .total-row th, .total-row td {
-            background-color: #0F2942;
-            color: #FFFFFF;
-            font-size: 12px;
-            font-weight: bold;
+        .ledger-table th.center,
+        .ledger-table td.center {
+            text-align: center;
+            font-family: DejaVu Sans Mono, monospace;
         }
-        .footer {
-            margin-top: 20px;
-            padding-top: 10px;
-            border-top: 1px solid #CBD5E1;
-            font-size: 10px;
-            color: #475569;
+        .ledger-total td {
+            border-top: 1.5pt solid #111111;
+            border-bottom: 1.5pt solid #111111;
+            background-color: #F2F2F0;
+            font-weight: bold;
+            font-size: 10pt;
+            padding: 8px;
+            color: #000000;
+        }
+        .ledger-method td {
+            border-top: 1px solid #111111;
+            border-bottom: 1px solid #111111;
+            padding: 6px 8px;
+            font-size: 8.5pt;
+            color: #222222;
+        }
+
+        /* Blok Pengesahan & Cap LUNAS */
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+        .footer-table td {
+            border: none;
+            padding: 0;
+            vertical-align: top;
+        }
+        .legal-note {
+            font-size: 8pt;
+            line-height: 1.5;
+            color: #333333;
+            padding-right: 18px;
+        }
+        .hash-line {
+            margin-top: 8px;
+            padding: 5px 8px;
+            border: 0.75pt solid #999999;
+            background-color: #FAFAFA;
+            font-family: DejaVu Sans Mono, monospace;
+            font-size: 7.5pt;
+            color: #111111;
+        }
+        .stamp-outer {
+            border: 2pt solid #111111;
+            padding: 3px;
+            width: 190px;
+            margin-left: auto;
+        }
+        .stamp-inner {
+            border: 0.75pt solid #111111;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .stamp-kicker {
+            font-size: 7pt;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #333333;
+            margin: 0;
+        }
+        .stamp-status {
+            font-family: DejaVu Serif, serif;
+            font-size: 15pt;
+            font-weight: bold;
+            letter-spacing: 0.14em;
+            color: #000000;
+            margin: 3px 0;
+            border-top: 0.75pt solid #111111;
+            border-bottom: 0.75pt solid #111111;
+            padding: 3px 0;
+        }
+        .stamp-meta {
+            font-family: DejaVu Sans Mono, monospace;
+            font-size: 7pt;
+            color: #222222;
+            margin: 4px 0 0 0;
+            line-height: 1.35;
+        }
+        .print-foot {
+            margin-top: 14px;
+            padding-top: 6px;
+            border-top: 0.5pt solid #999999;
+            font-size: 7.5pt;
+            color: #555555;
         }
     </style>
 </head>
 <body>
-    <div class="header-bar">
-        <p class="header-brand">Pajak.In | Portal Pajak Kendaraan Bermotor</p>
-        <p class="header-title">TANDA BUKTI PELUNASAN KEWAJIBAN PEMBAYARAN (e-TBPKP)</p>
-        <p class="header-meta">Nomor Dokumen: {{ $pembayaran->no_etbpkp }} | Kode Transaksi: {{ $pembayaran->kode_transaksi }}</p>
-    </div>
+    @php
+        $verifyHash = strtoupper(substr(hash('sha256', implode('|', [
+            $pembayaran->no_etbpkp,
+            $pembayaran->kode_transaksi,
+            $kendaraan->plat_nomor,
+            (string) $pembayaran->nominal_dibayar,
+            $pembayaran->tanggal_bayar->format('Y-m-d H:i:s'),
+        ])), 0, 16));
+        $jenisLabel = $kendaraan->jenis_kendaraan === 'mobil' ? 'Mobil' : 'Sepeda Motor';
+        $entitasLabel = ($profile?->jenis_entitas ?? 'pribadi') === 'usaha' ? 'Badan Usaha' : 'Wajib Pajak Pribadi';
+    @endphp
 
-    <div class="status-box">
-        STATUS PEMBAYARAN: LUNAS | TANGGAL BAYAR: {{ $pembayaran->tanggal_bayar->format('d/m/Y H:i') }} WIB
-    </div>
-
-    <p class="section-title">Data Wajib Pajak dan Kendaraan Bermotor</p>
-    <table>
+    <table class="kop-table">
         <tr>
-            <th>Nama Wajib Pajak</th>
-            <td>{{ $wajibPajak->name }}</td>
-        </tr>
-        <tr>
-            <th>Jenis Entitas</th>
-            <td>{{ ($profile?->jenis_entitas ?? 'pribadi') === 'usaha' ? 'Badan Usaha' : 'Wajib Pajak Pribadi' }}</td>
-        </tr>
-        <tr>
-            <th>NIK / NPWP</th>
-            <td>{{ $profile?->nik_npwp ?? '-' }}</td>
-        </tr>
-        <tr>
-            <th>Provinsi Terdaftar</th>
-            <td>{{ $kendaraan->provinsi }}</td>
-        </tr>
-        <tr>
-            <th>Nomor Polisi (Plat Nomor)</th>
-            <td><strong>{{ $kendaraan->plat_nomor }}</strong></td>
-        </tr>
-        <tr>
-            <th>Kendaraan</th>
-            <td>{{ $kendaraan->merek }} {{ $kendaraan->model_kendaraan }} (Tahun {{ $kendaraan->tahun_pembuatan }}, {{ $kendaraan->kapasitas_cc }} cc)</td>
-        </tr>
-        <tr>
-            <th>Tahun Pajak / Jatuh Tempo</th>
-            <td>{{ $tagihan->tahun_pajak }} (Jatuh Tempo: {{ $tagihan->jatuh_tempo->format('d/m/Y') }})</td>
-        </tr>
-        <tr>
-            <th>Metode Pembayaran</th>
-            <td>{{ $pembayaran->metode_pembayaran }}</td>
+            <td style="width: 72%;">
+                <p class="kop-portal">PAJAK.IN &middot; SISTEM INFORMASI PAJAK KENDARAAN BERMOTOR</p>
+                <p class="kop-sub">Pendaftaran Kendaraan, Verifikasi Berkas, dan Pelunasan PKB Tahunan</p>
+            </td>
+            <td style="width: 28%; text-align: right;">
+                <div class="kop-form-box">
+                    DOKUMEN ELEKTRONIK
+                    <span class="kop-form-code">e-TBPKP</span>
+                </div>
+            </td>
         </tr>
     </table>
 
-    <p class="section-title">Rincian Pelunasan Pajak Kendaraan Bermotor</p>
-    <table>
+    <div class="double-rule"></div>
+
+    <div class="doc-title-block">
+        <p class="doc-title">TANDA BUKTI PELUNASAN KEWAJIBAN PEMBAYARAN</p>
+        <p class="doc-subtitle">Pajak Kendaraan Bermotor (PKB), Opsen PKB, dan SWDKLLJ</p>
+    </div>
+
+    <table class="meta-strip">
         <tr>
-            <th>PKB Pokok</th>
-            <td class="amount">Rp {{ number_format((float) $tagihan->pkb_pokok, 0, ',', '.') }}</td>
-        </tr>
-        <tr>
-            <th>Pajak Progresif (Kepemilikan ke-{{ $kendaraan->urutan_kepemilikan }})</th>
-            <td class="amount">Rp {{ number_format((float) $tagihan->pajak_progresif, 0, ',', '.') }}</td>
-        </tr>
-        <tr>
-            <th>Opsen PKB Kabupaten/Kota</th>
-            <td class="amount">Rp {{ number_format((float) $tagihan->opsen_pkb, 0, ',', '.') }}</td>
-        </tr>
-        <tr>
-            <th>SWDKLLJ</th>
-            <td class="amount">Rp {{ number_format((float) $tagihan->swdkllj, 0, ',', '.') }}</td>
-        </tr>
-        <tr>
-            <th>Denda Keterlambatan</th>
-            <td class="amount">Rp {{ number_format((float) $tagihan->denda_keterlambatan, 0, ',', '.') }}</td>
-        </tr>
-        <tr class="total-row">
-            <th>TOTAL DIBAYAR (LUNAS)</th>
-            <td class="amount">Rp {{ number_format((float) $pembayaran->nominal_dibayar, 0, ',', '.') }}</td>
+            <td>
+                <p class="meta-label">Nomor e-TBPKP</p>
+                <p class="meta-value">{{ $pembayaran->no_etbpkp }}</p>
+            </td>
+            <td>
+                <p class="meta-label">Kode Transaksi</p>
+                <p class="meta-value">{{ $pembayaran->kode_transaksi }}</p>
+            </td>
+            <td>
+                <p class="meta-label">Tanggal &amp; Waktu Bayar</p>
+                <p class="meta-value">{{ $pembayaran->tanggal_bayar->format('d/m/Y H:i') }} WIB</p>
+            </td>
+            <td>
+                <p class="meta-label">Tahun Pajak</p>
+                <p class="meta-value">{{ $tagihan->tahun_pajak }} (LUNAS)</p>
+            </td>
         </tr>
     </table>
 
-    <div class="footer">
-        Dokumen ini diterbitkan secara elektronik oleh Pajak.In berdasarkan transaksi {{ $pembayaran->kode_transaksi }} dan sah sebagai bukti pelunasan PKB.
+    <table class="two-col">
+        <tbody>
+            <tr>
+                <td>
+                    <div class="col-head">A. Identitas Wajib Pajak</div>
+                    <table class="kv-table">
+                        <tr>
+                            <td class="kv-key">Nama Pemilik</td>
+                            <td class="kv-val"><strong>{{ $wajibPajak->name }}</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Jenis Entitas</td>
+                            <td class="kv-val">{{ $entitasLabel }}</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">NIK / NPWP</td>
+                            <td class="kv-val mono">{{ $profile?->nik_npwp ?? '-' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Provinsi</td>
+                            <td class="kv-val">{{ $kendaraan->provinsi }}</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Alamat</td>
+                            <td class="kv-val">{{ $profile?->alamat ?? '-' }}{{ !empty($profile?->kota) ? ', ' . $profile->kota : '' }}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td>
+                    <div class="col-head">B. Identitas Kendaraan Bermotor</div>
+                    <table class="kv-table">
+                        <tr>
+                            <td class="kv-key">Nomor Polisi</td>
+                            <td class="kv-val"><span class="plate-box">{{ $kendaraan->plat_nomor }}</span></td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Jenis / Merek</td>
+                            <td class="kv-val">{{ $jenisLabel }} / {{ $kendaraan->merek }} {{ $kendaraan->model_kendaraan }}</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Tahun / Isi Silinder</td>
+                            <td class="kv-val mono">{{ $kendaraan->tahun_pembuatan }} / {{ $kendaraan->kapasitas_cc }} cc</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">NJKB / Urutan</td>
+                            <td class="kv-val mono">Rp {{ number_format((float) $kendaraan->njkb, 0, ',', '.') }} (Ke-{{ $kendaraan->urutan_kepemilikan }})</td>
+                        </tr>
+                        <tr>
+                            <td class="kv-key">Jatuh Tempo STNK</td>
+                            <td class="kv-val mono">{{ $tagihan->jatuh_tempo->format('d/m/Y') }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="section-heading">C. Rincian Pelunasan Kewajiban Pembayaran</p>
+    <table class="ledger-table">
+        <thead>
+            <tr>
+                <th class="center" style="width: 6%;">No</th>
+                <th style="width: 34%;">Komponen Pajak</th>
+                <th style="width: 38%;">Keterangan</th>
+                <th class="num" style="width: 22%;">Jumlah (Rp)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="center">01</td>
+                <td>PKB Pokok</td>
+                <td>Tarif daerah {{ $kendaraan->provinsi }}</td>
+                <td class="num">Rp {{ number_format((float) $tagihan->pkb_pokok, 0, ',', '.') }}</td>
+            </tr>
+            <tr>
+                <td class="center">02</td>
+                <td>Pajak Progresif</td>
+                <td>Kepemilikan kendaraan ke-{{ $kendaraan->urutan_kepemilikan }}</td>
+                <td class="num">Rp {{ number_format((float) $tagihan->pajak_progresif, 0, ',', '.') }}</td>
+            </tr>
+            <tr>
+                <td class="center">03</td>
+                <td>Opsen PKB Kabupaten/Kota</td>
+                <td>UU HKPD No. 1 Tahun 2022</td>
+                <td class="num">Rp {{ number_format((float) $tagihan->opsen_pkb, 0, ',', '.') }}</td>
+            </tr>
+            <tr>
+                <td class="center">04</td>
+                <td>SWDKLLJ</td>
+                <td>Sumbangan wajib {{ strtolower($jenisLabel) }}</td>
+                <td class="num">Rp {{ number_format((float) $tagihan->swdkllj, 0, ',', '.') }}</td>
+            </tr>
+            <tr>
+                <td class="center">05</td>
+                <td>Denda Keterlambatan</td>
+                <td>{{ (float) $tagihan->denda_keterlambatan > 0 ? 'Sanksi administrasi keterlambatan' : 'Tepat waktu / tidak ada denda' }}</td>
+                <td class="num">Rp {{ number_format((float) $tagihan->denda_keterlambatan, 0, ',', '.') }}</td>
+            </tr>
+            <tr class="ledger-total">
+                <td colspan="3">TOTAL DIBAYAR (LUNAS)</td>
+                <td class="num">Rp {{ number_format((float) $pembayaran->nominal_dibayar, 0, ',', '.') }}</td>
+            </tr>
+            <tr class="ledger-method">
+                <td colspan="4">
+                    <strong>Kanal / Metode Pembayaran:</strong> {{ $pembayaran->metode_pembayaran }}
+                    @if (!empty($tagihan->regulation_note))
+                        &nbsp;&middot;&nbsp; <strong>Acuan:</strong> {{ $tagihan->regulation_note }}
+                    @endif
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table class="footer-table">
+        <tr>
+            <td style="width: 64%;">
+                <div class="legal-note">
+                    <strong>Keterangan Pengesahan Elektronik:</strong><br>
+                    Dokumen e-TBPKP ini diterbitkan secara elektronik oleh sistem Pajak.In setelah pelunasan tercatat lunas dan tidak memerlukan tanda tangan basah. Simpan lembar ini sebagai arsip bukti pelunasan PKB tahunan.
+                </div>
+                <div class="hash-line">
+                    KODE VERIFIKASI: {{ $verifyHash }} &middot; CETAK: {{ now('Asia/Jakarta')->format('d/m/Y H:i') }} WIB
+                </div>
+            </td>
+            <td style="width: 36%; text-align: right;">
+                <div class="stamp-outer">
+                    <div class="stamp-inner">
+                        <p class="stamp-kicker">PENGESAHAN SISTEM PAJAK.IN</p>
+                        <p class="stamp-status">LUNAS</p>
+                        <p class="stamp-meta">
+                            {{ $pembayaran->tanggal_bayar->format('d/m/Y H:i') }} WIB<br>
+                            {{ $pembayaran->no_etbpkp }}
+                        </p>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="print-foot">
+        Pajak.In &middot; Arsip Bukti Pembayaran PKB &middot; {{ $kendaraan->plat_nomor }} &middot; {{ $pembayaran->kode_transaksi }}
     </div>
 </body>
 </html>

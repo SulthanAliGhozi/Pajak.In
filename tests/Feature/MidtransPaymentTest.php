@@ -112,6 +112,30 @@ class MidtransPaymentTest extends TestCase
         $this->assertSame(1, Pembayaran::query()->where('tagihan_id', $tagihan->id)->count());
     }
 
+    public function test_midtrans_sync_handles_404_body_when_payment_method_not_yet_selected(): void
+    {
+        [$owner, , $tagihan] = $this->seedApprovedUnpaidBill();
+        $tagihan->update([
+            'midtrans_order_id' => 'PAJAKIN-UNPICKED-001',
+            'midtrans_status' => 'pending',
+        ]);
+
+        Http::fake([
+            'https://api.sandbox.midtrans.com/v2/PAJAKIN-UNPICKED-001/status' => Http::response([
+                'status_code' => '404',
+                'status_message' => "Transaction doesn't exist.",
+            ], 200),
+            '*' => Http::response([], 503),
+        ]);
+
+        $this->actingAs($owner)
+            ->postJson(route('wp.tagihan.midtrans.sync', $tagihan))
+            ->assertOk()
+            ->assertJsonPath('status', 'not_found');
+
+        $this->assertFalse($tagihan->fresh()->isLunas());
+    }
+
     /**
      * @return array{0: User, 1: User, 2: TagihanPajak}
      */

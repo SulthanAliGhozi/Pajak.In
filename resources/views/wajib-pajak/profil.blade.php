@@ -6,9 +6,9 @@
     <div class="mx-auto max-w-3xl">
         <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight text-[#0F172A]">Profil Wajib Pajak</h1>
-                <p class="mt-1 text-sm text-[#475569]">
-                    Perbarui identitas kepemilikan, wilayah provinsi, dan alamat korespondensi Anda.
+                <h1 class="font-headline text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">Profil Wajib Pajak</h1>
+                <p class="mt-1 text-sm text-[#404849]">
+                    Perbarui identitas kepemilikan, wilayah provinsi, dan alamat korespondensi.
                 </p>
             </div>
             @if (!empty($regionSource))
@@ -16,19 +16,19 @@
             @endif
         </div>
 
-        <div class="civic-card p-5 sm:p-6">
+        <div class="stitch-card p-6 sm:p-8">
             <form method="POST" action="{{ route('wp.profil.update') }}" class="space-y-5" data-loading-submit>
                 @csrf
                 @method('PUT')
 
-                <div class="rounded-md border border-[#E2E8F0] bg-[#F4F6F9] p-4">
-                    <p class="text-xs font-semibold text-[#475569]">Email Akun Terdaftar</p>
-                    <p class="mt-0.5 text-sm font-semibold text-[#0F172A]">{{ $user->email }}</p>
+                <div class="stitch-panel p-4">
+                    <p class="text-xs font-medium text-[#404849]">Email Akun Terdaftar</p>
+                    <p class="mt-0.5 text-sm font-semibold text-[#191C1E]">{{ $user->email }}</p>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="name" class="block text-sm font-semibold text-[#0F172A]">Nama Lengkap / Badan Usaha *</label>
+                        <label for="name" class="block text-xs font-semibold text-[#191C1E]">Nama Lengkap / Badan Usaha *</label>
                         <input
                             id="name"
                             name="name"
@@ -38,12 +38,12 @@
                             class="civic-input mt-1.5"
                         >
                         @error('name')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="nik_npwp" class="block text-sm font-semibold text-[#0F172A]">NIK / NPWP *</label>
+                        <label for="nik_npwp" class="block text-xs font-semibold text-[#191C1E]">NIK / NPWP *</label>
                         <input
                             id="nik_npwp"
                             name="nik_npwp"
@@ -51,28 +51,28 @@
                             maxlength="20"
                             required
                             value="{{ old('nik_npwp', $profile?->nik_npwp) }}"
-                            class="civic-input mt-1.5 tabular-nums"
+                            class="civic-input mt-1.5 font-mono tabular-nums"
                         >
                         @error('nik_npwp')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="jenis_entitas" class="block text-sm font-semibold text-[#0F172A]">Jenis Entitas *</label>
+                        <label for="jenis_entitas" class="block text-xs font-semibold text-[#191C1E]">Jenis Entitas *</label>
                         <select id="jenis_entitas" name="jenis_entitas" required class="civic-input mt-1.5">
                             <option value="pribadi" @selected(old('jenis_entitas', $profile?->jenis_entitas) === 'pribadi')>Pribadi (Tarif Progresif)</option>
                             <option value="usaha" @selected(old('jenis_entitas', $profile?->jenis_entitas) === 'usaha')>Badan Usaha (Tarif Rata)</option>
                         </select>
                         @error('jenis_entitas')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="no_telepon" class="block text-sm font-semibold text-[#0F172A]">Nomor Telepon *</label>
+                        <label for="no_telepon" class="block text-xs font-semibold text-[#191C1E]">Nomor Telepon *</label>
                         <input
                             id="no_telepon"
                             name="no_telepon"
@@ -80,17 +80,17 @@
                             maxlength="25"
                             required
                             value="{{ old('no_telepon', $profile?->no_telepon) }}"
-                            class="civic-input mt-1.5 tabular-nums"
+                            class="civic-input mt-1.5 font-mono tabular-nums"
                         >
                         @error('no_telepon')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="provinsi" class="block text-sm font-semibold text-[#0F172A]">Provinsi *</label>
+                        <label for="provinsi" class="block text-xs font-semibold text-[#191C1E]">Provinsi *</label>
                         <select id="provinsi" name="provinsi" required class="civic-input mt-1.5">
                             <option value="">Pilih provinsi</option>
                             @foreach ($provinces ?? [] as $prov)
@@ -104,12 +104,12 @@
                             @endforeach
                         </select>
                         @error('provinsi')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
 
                     <div>
-                        <label for="kota" class="block text-sm font-semibold text-[#0F172A]">Kota / Kabupaten *</label>
+                        <label for="kota" class="block text-xs font-semibold text-[#191C1E]">Kota / Kabupaten *</label>
                         <input
                             id="kota"
                             name="kota"
@@ -119,20 +119,20 @@
                             class="civic-input mt-1.5"
                         >
                         @error('kota')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
                 </div>
 
                 <div>
-                    <label for="alamat" class="block text-sm font-semibold text-[#0F172A]">Alamat Lengkap *</label>
+                    <label for="alamat" class="block text-xs font-semibold text-[#191C1E]">Alamat Lengkap *</label>
                     <textarea id="alamat" name="alamat" rows="3" required class="civic-input mt-1.5">{{ old('alamat', $profile?->alamat) }}</textarea>
                     @error('alamat')
-                        <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                        <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <div class="flex flex-col-reverse gap-3 border-t border-[#E2E8F0] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-col-reverse gap-3 border-t border-[#ECEEF0] pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <a href="{{ route('wp.dashboard') }}" class="civic-btn-secondary">
                         Kembali ke Ringkasan
                     </a>

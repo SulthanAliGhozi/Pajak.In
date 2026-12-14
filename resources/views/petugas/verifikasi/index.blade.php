@@ -16,9 +16,9 @@
 
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <h1 class="text-2xl font-bold tracking-tight text-[#0F172A]">Verifikasi Pengajuan Kendaraan</h1>
-            <p class="mt-1 text-sm text-[#475569]">
-                Saring pengajuan berdasarkan status verifikasi untuk meninjau berkas atau menelusuri riwayat pemeriksaan.
+            <h1 class="font-headline text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">Daftar Verifikasi Kendaraan</h1>
+            <p class="mt-1 text-sm text-[#404849]">
+                Saring pengajuan berdasarkan status untuk meninjau berkas KTP/STNK atau melihat riwayat pemeriksaan.
             </p>
         </div>
         <a href="{{ route('petugas.dashboard') }}" class="civic-btn-secondary shrink-0">
@@ -26,11 +26,11 @@
         </a>
     </div>
 
-    <nav aria-label="Filter status verifikasi" class="mb-5 flex flex-wrap gap-2">
+    <nav aria-label="Filter status verifikasi" class="mb-6 flex flex-wrap gap-2">
         @foreach ($tabs as $key => $label)
             <a
                 href="{{ route('petugas.verifikasi.index', ['status' => $key]) }}"
-                class="inline-flex min-h-[44px] items-center rounded-md border px-4 py-2 text-sm font-semibold transition-colors {{ $activeFilter === $key ? 'border-[#0F2942] bg-[#0F2942] text-white' : 'border-[#64748B] bg-white text-[#0F2942] hover:bg-[#F4F6F9]' }}"
+                class="inline-flex min-h-[44px] items-center rounded-full px-4 py-2 text-sm font-semibold transition-colors {{ $activeFilter === $key ? 'bg-[#003A3E] text-white' : 'border border-[#D8DADC] bg-white text-[#191C1E] hover:bg-[#ECEEF0]' }}"
                 @if ($activeFilter === $key) aria-current="page" @endif
             >
                 {{ $label }}
@@ -48,69 +48,71 @@
     @else
         <div class="space-y-3 md:hidden">
             @foreach ($items as $k)
-                <article class="civic-card p-4">
+                <article class="stitch-card p-5">
                     <div class="flex items-start justify-between gap-3">
                         <div>
-                            <h2 class="text-base font-bold text-[#0F2942]">{{ $k->plat_nomor }}</h2>
-                            <p class="text-sm text-[#0F172A]">{{ $k->merek }} {{ $k->model_kendaraan }}</p>
-                            <p class="text-xs text-[#475569]">Pemilik: {{ $k->user?->name ?? '-' }}</p>
+                            <p class="plate-code text-base">{{ $k->plat_nomor }}</p>
+                            <p class="mt-0.5 text-sm font-semibold text-[#191C1E]">{{ $k->merek }} {{ $k->model_kendaraan }}</p>
+                            <p class="text-xs text-[#404849]">Pemilik: {{ $k->user?->name ?? '-' }}</p>
                         </div>
                         <x-status-badge :status="$k->status_verifikasi" />
                     </div>
-                    <dl class="mt-3 grid grid-cols-2 gap-2 border-t border-[#E2E8F0] pt-3 text-xs">
+                    <dl class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-[#F2F4F6] p-3.5 text-xs">
                         <div>
-                            <dt class="text-[#475569]">Provinsi</dt>
-                            <dd class="font-semibold text-[#0F172A]">{{ $k->provinsi }}</dd>
+                            <dt class="text-[#404849]">Provinsi</dt>
+                            <dd class="mt-0.5 font-semibold text-[#191C1E]">{{ $k->provinsi }}</dd>
                         </div>
                         <div>
-                            <dt class="text-[#475569]">NJKB Diajukan</dt>
-                            <dd class="font-semibold text-[#0F172A] tabular-nums">Rp {{ number_format((float) $k->njkb, 0, ',', '.') }}</dd>
+                            <dt class="text-[#404849]">NJKB Diajukan</dt>
+                            <dd class="mt-0.5 font-mono font-bold text-[#003A3E] tabular-nums">Rp {{ number_format((float) $k->njkb, 0, ',', '.') }}</dd>
                         </div>
                     </dl>
                     <div class="mt-4">
                         <a href="{{ route('petugas.verifikasi.show', $k) }}" class="civic-btn-primary w-full text-xs">
-                            Periksa Detail & Berkas
+                            Periksa Detail &amp; Berkas
                         </a>
                     </div>
                 </article>
             @endforeach
         </div>
 
-        <div class="hidden md:block civic-card overflow-hidden">
+        <div class="hidden md:block stitch-card p-6">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="border-b border-[#E2E8F0] bg-[#F4F6F9] text-xs font-semibold uppercase tracking-wide text-[#475569]">
-                        <tr>
-                            <th scope="col" class="px-5 py-3.5">Plat Nomor</th>
-                            <th scope="col" class="px-5 py-3.5">Wajib Pajak</th>
-                            <th scope="col" class="px-5 py-3.5">Spesifikasi Kendaraan</th>
-                            <th scope="col" class="px-5 py-3.5">NJKB Diajukan</th>
-                            <th scope="col" class="px-5 py-3.5">Status</th>
-                            <th scope="col" class="px-5 py-3.5 text-right">Tindakan</th>
+                    <thead>
+                        <tr class="border-b border-[#BFC8C9] text-xs font-semibold text-[#404849]">
+                            <th scope="col" class="px-4 py-3">Plat Nomor</th>
+                            <th scope="col" class="px-4 py-3">Wajib Pajak</th>
+                            <th scope="col" class="px-4 py-3">Spesifikasi</th>
+                            <th scope="col" class="px-4 py-3">NJKB Diajukan</th>
+                            <th scope="col" class="px-4 py-3">Status</th>
+                            <th scope="col" class="px-4 py-3 text-right">Tindakan</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-[#E2E8F0]">
+                    <tbody class="divide-y divide-[#ECEEF0]">
                         @foreach ($items as $k)
-                            <tr class="hover:bg-[#F4F6F9]/60">
-                                <td class="px-5 py-4 font-bold text-[#0F2942] whitespace-nowrap">{{ $k->plat_nomor }}</td>
-                                <td class="px-5 py-4">
-                                    <p class="font-semibold text-[#0F172A]">{{ $k->user?->name ?? '-' }}</p>
-                                    <p class="text-xs text-[#475569]">
-                                        {{ $k->user?->profile?->jenis_entitas === 'usaha' ? 'Badan Usaha' : 'Pribadi' }} | {{ $k->provinsi }}
+                            <tr class="transition-colors hover:bg-[#F2F4F6]">
+                                <td class="px-4 py-4 whitespace-nowrap">
+                                    <span class="plate-code text-sm">{{ $k->plat_nomor }}</span>
+                                </td>
+                                <td class="px-4 py-4">
+                                    <p class="font-semibold text-[#191C1E]">{{ $k->user?->name ?? '-' }}</p>
+                                    <p class="text-xs text-[#404849]">
+                                        {{ $k->user?->profile?->jenis_entitas === 'usaha' ? 'Badan Usaha' : 'Pribadi' }} &middot; {{ $k->provinsi }}
                                     </p>
                                 </td>
-                                <td class="px-5 py-4">
-                                    <p class="font-medium text-[#0F172A]">{{ $k->merek }} {{ $k->model_kendaraan }}</p>
-                                    <p class="text-xs text-[#475569]">{{ ucfirst($k->jenis_kendaraan) }} | {{ $k->tahun_pembuatan }} | {{ $k->kapasitas_cc }} cc</p>
+                                <td class="px-4 py-4">
+                                    <p class="font-semibold text-[#191C1E]">{{ $k->merek }} {{ $k->model_kendaraan }}</p>
+                                    <p class="text-xs text-[#404849]">{{ ucfirst($k->jenis_kendaraan) }} &middot; {{ $k->tahun_pembuatan }} &middot; {{ $k->kapasitas_cc }} cc</p>
                                 </td>
-                                <td class="px-5 py-4 font-semibold text-[#0F172A] tabular-nums whitespace-nowrap">
+                                <td class="px-4 py-4 font-mono text-xs font-bold text-[#191C1E] tabular-nums whitespace-nowrap">
                                     Rp {{ number_format((float) $k->njkb, 0, ',', '.') }}
                                 </td>
-                                <td class="px-5 py-4 whitespace-nowrap">
+                                <td class="px-4 py-4 whitespace-nowrap">
                                     <x-status-badge :status="$k->status_verifikasi" />
                                 </td>
-                                <td class="px-5 py-4 text-right whitespace-nowrap">
-                                    <a href="{{ route('petugas.verifikasi.show', $k) }}" class="inline-flex min-h-[44px] items-center rounded bg-[#0F2942] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#163A5C]">
+                                <td class="px-4 py-4 text-right whitespace-nowrap">
+                                    <a href="{{ route('petugas.verifikasi.show', $k) }}" class="civic-btn-primary px-4 py-2 text-xs">
                                         Periksa Berkas
                                     </a>
                                 </td>

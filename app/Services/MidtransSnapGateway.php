@@ -84,17 +84,43 @@ class MidtransSnapGateway implements PaymentGatewayInterface
             throw new PaymentGatewayException('Gagal mengambil status transaksi dari Midtrans.', ['order_id' => $orderId], 503, $e);
         }
 
+        $data = $response->json();
+        $apiStatusCode = is_array($data) ? (string) ($data['status_code'] ?? '') : '';
+
+        if ($response->status() === 404 || $apiStatusCode === '404') {
+            return [
+                'order_id' => $orderId,
+                'transaction_status' => 'not_found',
+                'payment_type' => '',
+                'fraud_status' => '',
+                'gross_amount' => 0.0,
+            ];
+        }
+
         if (!$response->successful()) {
+            $remoteMsg = is_array($data) ? (string) ($data['status_message'] ?? '') : '';
             throw new PaymentGatewayException(
-                'Status transaksi belum tersedia di Midtrans. Selesaikan pembayaran terlebih dahulu.',
+                $remoteMsg !== ''
+                    ? "Midtrans mengembalikan kesalahan: {$remoteMsg}"
+                    : 'Status transaksi belum tersedia di Midtrans. Selesaikan pembayaran terlebih dahulu.',
                 ['status' => $response->status(), 'order_id' => $orderId],
                 502,
             );
         }
 
-        $data = $response->json();
-        if (!is_array($data) || !isset($data['transaction_status'])) {
+        if (!is_array($data)) {
             throw new PaymentGatewayException('Respons status transaksi Midtrans tidak valid.', ['order_id' => $orderId], 502);
+        }
+
+        if (!isset($data['transaction_status'])) {
+            $remoteMsg = (string) ($data['status_message'] ?? '');
+            throw new PaymentGatewayException(
+                $remoteMsg !== ''
+                    ? "Midtrans: {$remoteMsg}"
+                    : 'Respons status transaksi Midtrans tidak valid.',
+                ['order_id' => $orderId, 'status_code' => $apiStatusCode],
+                502,
+            );
         }
 
         return [

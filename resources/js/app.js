@@ -50,11 +50,11 @@ function initLoginPortalTabs() {
             const isSelected = tab === targetTab;
             tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
             tab.setAttribute('tabindex', isSelected ? '0' : '-1');
-            tab.classList.toggle('bg-[#0F2942]', isSelected);
+            tab.classList.toggle('bg-[#003A3E]', isSelected);
             tab.classList.toggle('text-white', isSelected);
-            tab.classList.toggle('bg-white', !isSelected);
-            tab.classList.toggle('text-[#0F172A]', !isSelected);
-            tab.classList.toggle('hover:bg-[#F4F6F9]', !isSelected);
+            tab.classList.toggle('bg-transparent', !isSelected);
+            tab.classList.toggle('text-[#404849]', !isSelected);
+            tab.classList.toggle('hover:text-[#191C1E]', !isSelected);
         });
 
         if (portalHint && descriptions[portal]) {
@@ -130,12 +130,17 @@ function initFilePreviews() {
             const file = input.files && input.files[0];
             if (!file) {
                 target.textContent = 'Belum ada berkas baru dipilih.';
-                target.className = 'mt-1.5 text-xs text-[#475569]';
+                target.className = 'mt-1.5 text-xs text-[#404849]';
                 return;
             }
             const sizeKb = (file.size / 1024).toFixed(1);
+            if (file.size > 4 * 1024 * 1024) {
+                target.textContent = `Berkas terlalu besar: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB). Maksimal 4 MB per berkas.`;
+                target.className = 'mt-1.5 text-xs font-semibold text-[#BA1A1A]';
+                return;
+            }
             target.textContent = `Berkas dipilih: ${file.name} (${sizeKb} KB)`;
-            target.className = 'mt-1.5 text-xs font-medium text-[#065F46]';
+            target.className = 'mt-1.5 text-xs font-semibold text-[#15803D]';
         });
     });
 }
@@ -149,13 +154,13 @@ function initNjkbLookup() {
 
     const setStatus = (state, message) => {
         if (!statusBox) return;
-        statusBox.classList.remove('hidden', 'bg-[#F4F6F9]', 'text-[#0F172A]', 'border-[#E2E8F0]', 'bg-[#D1FAE5]', 'text-[#065F46]', 'border-[#10B981]/40', 'bg-[#FEE2E2]', 'text-[#991B1B]', 'border-[#EF4444]/40');
+        statusBox.classList.remove('hidden', 'bg-[#DBE4E5]', 'text-[#003A3E]', 'bg-[#DCFCE7]', 'text-[#14532D]', 'bg-[#FFDAD6]', 'text-[#93000A]');
         if (state === 'loading') {
-            statusBox.classList.add('bg-[#F4F6F9]', 'text-[#0F172A]', 'border-[#E2E8F0]');
+            statusBox.classList.add('bg-[#DBE4E5]', 'text-[#003A3E]');
         } else if (state === 'success') {
-            statusBox.classList.add('bg-[#D1FAE5]', 'text-[#065F46]', 'border-[#10B981]/40');
+            statusBox.classList.add('bg-[#DCFCE7]', 'text-[#14532D]');
         } else if (state === 'error') {
-            statusBox.classList.add('bg-[#FEE2E2]', 'text-[#991B1B]', 'border-[#EF4444]/40');
+            statusBox.classList.add('bg-[#FFDAD6]', 'text-[#93000A]');
         }
         statusBox.textContent = message;
     };
@@ -237,16 +242,16 @@ function initMidtransPayment() {
         if (!statusBox) return;
         statusBox.classList.remove(
             'hidden',
-            'bg-[#F4F6F9]', 'text-[#0F172A]', 'border-[#E2E8F0]',
-            'bg-[#D1FAE5]', 'text-[#065F46]', 'border-[#10B981]/40',
-            'bg-[#FEE2E2]', 'text-[#991B1B]', 'border-[#EF4444]/40',
+            'bg-[#FEF3C7]', 'text-[#78350F]',
+            'bg-[#DCFCE7]', 'text-[#14532D]',
+            'bg-[#FFDAD6]', 'text-[#93000A]',
         );
         if (state === 'success') {
-            statusBox.classList.add('bg-[#D1FAE5]', 'text-[#065F46]', 'border-[#10B981]/40');
+            statusBox.classList.add('bg-[#DCFCE7]', 'text-[#14532D]');
         } else if (state === 'error') {
-            statusBox.classList.add('bg-[#FEE2E2]', 'text-[#991B1B]', 'border-[#EF4444]/40');
+            statusBox.classList.add('bg-[#FFDAD6]', 'text-[#93000A]');
         } else {
-            statusBox.classList.add('bg-[#F4F6F9]', 'text-[#0F172A]', 'border-[#E2E8F0]');
+            statusBox.classList.add('bg-[#FEF3C7]', 'text-[#78350F]');
         }
         statusBox.textContent = message;
     };
@@ -265,7 +270,7 @@ function initMidtransPayment() {
                 return;
             }
             setStatus(res.ok ? 'loading' : 'error', data.message || data.error || 'Status pembayaran masih pending.');
-            if (res.ok) {
+            if (res.ok && ['cancel', 'deny', 'expire'].includes(data.status)) {
                 window.location.reload();
             }
         } catch {

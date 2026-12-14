@@ -174,6 +174,14 @@ class PaymentService
             ];
         }
 
+        if ($txStatus === 'not_found') {
+            return [
+                'status' => 'not_found',
+                'message' => 'Transaksi belum tercatat di Midtrans karena metode pembayaran belum dipilih di jendela Snap. Buka kembali halaman Midtrans, pilih metode bayar (misal VA atau QRIS), lalu selesaikan di Midtrans Sandbox Simulator.',
+                'pembayaran' => null,
+            ];
+        }
+
         $isSettled = $txStatus === 'settlement'
             || ($txStatus === 'capture' && in_array($fraudStatus, ['', 'accept'], true));
 

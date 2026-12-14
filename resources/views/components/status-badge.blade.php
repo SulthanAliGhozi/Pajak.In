@@ -7,15 +7,11 @@
     $normalized = strtolower(trim((string) $status));
 
     $styles = match ($normalized) {
-        'approved' => 'bg-[#D1FAE5] text-[#065F46] border-[#10B981]/50',
-        'lunas' => 'bg-[#D1FAE5] text-[#065F46] border-[#10B981]/50',
-        'rejected' => 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]/50',
-        'belum_lunas' => 'bg-[#FEE2E2] text-[#991B1B] border-[#EF4444]/50',
-        'pending' => 'bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/50',
-        'api' => 'bg-[#E0F2FE] text-[#0F2942] border-[#0F2942]/25',
-        'fallback', 'local' => 'bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]/50',
-        'pribadi', 'usaha' => 'bg-[#F4F6F9] text-[#0F2942] border-[#CBD5E1]',
-        default => 'bg-[#F4F6F9] text-[#0F172A] border-[#CBD5E1]',
+        'approved', 'lunas' => 'bg-[#DCFCE7] text-[#14532D]',
+        'rejected' => 'bg-[#FFDAD6] text-[#93000A]',
+        'belum_lunas', 'pending', 'fallback', 'local' => 'bg-[#FEF3C7] text-[#78350F]',
+        'api', 'pribadi', 'usaha' => 'bg-[#DBE4E5] text-[#003A3E]',
+        default => 'bg-[#ECEEF0] text-[#191C1E]',
     };
 
     $defaultLabel = match ($normalized) {
@@ -25,8 +21,8 @@
         'belum_lunas' => 'Belum Lunas',
         'pending' => 'Menunggu Verifikasi',
         'api' => 'API Referensi',
-        'fallback', 'local' => 'Tarif Lokal (Fallback)',
-        'pribadi' => 'Wajib Pajak Pribadi',
+        'fallback', 'local' => 'Tarif Lokal',
+        'pribadi' => 'Pribadi',
         'usaha' => 'Badan Usaha',
         default => ucfirst(str_replace('_', ' ', $normalized)),
     };
@@ -34,6 +30,6 @@
     $text = $label ?? $defaultLabel;
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold border whitespace-nowrap {$styles}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap {$styles}"]) }}>
     {{ $text }}
 </span>

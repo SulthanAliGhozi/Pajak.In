@@ -12,52 +12,53 @@
         $currentUrutan = (int) old('urutan_kepemilikan', $formInput['urutan_kepemilikan'] ?? 1);
     @endphp
 
-    <div class="{{ $isGuest ? 'mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8' : '' }}">
+    <div class="{{ $isGuest ? 'mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:py-10' : '' }}">
         @if ($isGuest)
             <x-alert-banner />
         @endif
 
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">Kalkulator Simulasi Pajak Kendaraan Bermotor</h1>
-            <p class="mt-1.5 max-w-3xl text-sm text-[#475569]">
-                Hitung estimasi PKB pokok, pajak progresif, SWDKLLJ, dan denda keterlambatan berdasarkan provinsi terdaftar serta kalender hari libur nasional.
+        <div class="mb-7">
+            <h1 class="font-headline text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">
+                Kalkulator Simulasi PKB
+            </h1>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#404849]">
+                Hitung estimasi Pajak Kendaraan Bermotor, Opsen 66%, Progresif, SWDKLLJ, dan denda keterlambatan sesuai peraturan 34 provinsi.
             </p>
         </div>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            <section aria-labelledby="kalkulator-form-heading" class="civic-card p-5 sm:p-6 lg:col-span-6">
-                <h2 id="kalkulator-form-heading" class="text-lg font-bold text-[#0F172A]">Parameter Kendaraan</h2>
-                <p class="mt-1 text-xs text-[#475569]">Lengkapi seluruh bidang wajib bertanda bintang (*) untuk menjalankan simulasi.</p>
+            <section aria-labelledby="kalkulator-form-heading" class="stitch-card p-6 sm:p-7 lg:col-span-6">
+                <h2 id="kalkulator-form-heading" class="font-headline text-xl font-semibold text-[#191C1E]">Parameter Kendaraan</h2>
 
                 <form method="POST" action="{{ route('kalkulator.hitung') }}" class="mt-5 space-y-4" data-loading-submit>
                     @csrf
 
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="jenis_kendaraan" class="block text-sm font-semibold text-[#0F172A]">Jenis Kendaraan *</label>
+                            <label for="jenis_kendaraan" class="block text-xs font-semibold text-[#191C1E]">Jenis Kendaraan *</label>
                             <select id="jenis_kendaraan" name="jenis_kendaraan" required class="civic-input mt-1.5">
                                 <option value="motor" @selected($currentJenis === 'motor')>Sepeda Motor</option>
                                 <option value="mobil" @selected($currentJenis === 'mobil')>Mobil Penumpang / Barang</option>
                             </select>
                             @error('jenis_kendaraan')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div>
-                            <label for="jenis_entitas" class="block text-sm font-semibold text-[#0F172A]">Status Kepemilikan *</label>
+                            <label for="jenis_entitas" class="block text-xs font-semibold text-[#191C1E]">Status Kepemilikan *</label>
                             <select id="jenis_entitas" name="jenis_entitas" required class="civic-input mt-1.5">
                                 <option value="pribadi" @selected($currentEntitas === 'pribadi')>Wajib Pajak Pribadi (Progresif)</option>
                                 <option value="usaha" @selected($currentEntitas === 'usaha')>Badan Usaha (Tarif Rata)</option>
                             </select>
                             @error('jenis_entitas')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
 
                     <div>
-                        <label for="provinsi" class="block text-sm font-semibold text-[#0F172A]">Provinsi Terdaftar *</label>
+                        <label for="provinsi" class="block text-xs font-semibold text-[#191C1E]">Provinsi Terdaftar *</label>
                         <select id="provinsi" name="provinsi" required class="civic-input mt-1.5">
                             <option value="">Pilih provinsi</option>
                             @foreach ($provinces ?? [] as $prov)
@@ -70,13 +71,13 @@
                             @endforeach
                         </select>
                         @error('provinsi')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="merek" class="block text-sm font-semibold text-[#0F172A]">Merek *</label>
+                            <label for="merek" class="block text-xs font-semibold text-[#191C1E]">Merek *</label>
                             <input
                                 id="merek"
                                 name="merek"
@@ -87,12 +88,12 @@
                                 class="civic-input mt-1.5"
                             >
                             @error('merek')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div>
-                            <label for="tahun_pembuatan" class="block text-sm font-semibold text-[#0F172A]">Tahun *</label>
+                            <label for="tahun_pembuatan" class="block text-xs font-semibold text-[#191C1E]">Tahun Pembuatan *</label>
                             <input
                                 id="tahun_pembuatan"
                                 name="tahun_pembuatan"
@@ -101,15 +102,17 @@
                                 max="{{ date('Y') + 1 }}"
                                 required
                                 value="{{ old('tahun_pembuatan', $formInput['tahun_pembuatan'] ?? date('Y') - 2) }}"
-                                class="civic-input mt-1.5 tabular-nums"
+                                class="civic-input mt-1.5 font-mono tabular-nums"
                             >
                             @error('tahun_pembuatan')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                             @enderror
                         </div>
+                    </div>
 
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="kapasitas_cc" class="block text-sm font-semibold text-[#0F172A]">Kapasitas CC *</label>
+                            <label for="kapasitas_cc" class="block text-xs font-semibold text-[#191C1E]">Kapasitas Mesin (CC) *</label>
                             <input
                                 id="kapasitas_cc"
                                 name="kapasitas_cc"
@@ -118,16 +121,28 @@
                                 max="15000"
                                 required
                                 value="{{ old('kapasitas_cc', $formInput['kapasitas_cc'] ?? 150) }}"
-                                class="civic-input mt-1.5 tabular-nums"
+                                class="civic-input mt-1.5 font-mono tabular-nums"
                             >
                             @error('kapasitas_cc')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="urutan_kepemilikan" class="block text-xs font-semibold text-[#191C1E]">Urutan Kepemilikan *</label>
+                            <select id="urutan_kepemilikan" name="urutan_kepemilikan" required class="civic-input mt-1.5">
+                                @for ($i = 1; $i <= 10; $i++)
+                                    <option value="{{ $i }}" @selected($currentUrutan === $i)>Kendaraan ke-{{ $i }}</option>
+                                @endfor
+                            </select>
+                            @error('urutan_kepemilikan')
+                                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                             @enderror
                         </div>
                     </div>
 
                     <div>
-                        <label for="njkb" class="block text-sm font-semibold text-[#0F172A]">NJKB dalam Rupiah (Opsional)</label>
+                        <label for="njkb" class="block text-xs font-semibold text-[#191C1E]">NJKB dalam Rupiah (Opsional)</label>
                         <input
                             id="njkb"
                             name="njkb"
@@ -135,44 +150,30 @@
                             min="100000"
                             step="100000"
                             value="{{ old('njkb', $formInput['njkb'] ?? '') }}"
-                            placeholder="Kosongkan untuk estimasi otomatis dari API referensi"
-                            class="civic-input mt-1.5 tabular-nums"
+                            placeholder="Kosongkan untuk estimasi otomatis"
+                            class="civic-input mt-1.5 font-mono tabular-nums"
                         >
-                        <p class="mt-1 text-xs text-[#475569]">
-                            Jika dikosongkan, sistem mengambil estimasi NJKB otomatis dari API referensi pajak berdasarkan jenis, merek, tahun, dan CC.
+                        <p class="mt-1 text-xs text-[#404849]">
+                            Jika dikosongkan, sistem menarik estimasi NJKB dari API referensi.
                         </p>
                         @error('njkb')
-                            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
                         @enderror
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <label for="urutan_kepemilikan" class="block text-sm font-semibold text-[#0F172A]">Urutan Kepemilikan *</label>
-                            <select id="urutan_kepemilikan" name="urutan_kepemilikan" required class="civic-input mt-1.5">
-                                @for ($i = 1; $i <= 10; $i++)
-                                    <option value="{{ $i }}" @selected($currentUrutan === $i)>Kendaraan ke-{{ $i }}</option>
-                                @endfor
-                            </select>
-                            @error('urutan_kepemilikan')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="jatuh_tempo_stnk" class="block text-sm font-semibold text-[#0F172A]">Jatuh Tempo STNK *</label>
-                            <input
-                                id="jatuh_tempo_stnk"
-                                name="jatuh_tempo_stnk"
-                                type="date"
-                                required
-                                value="{{ old('jatuh_tempo_stnk', $formInput['jatuh_tempo_stnk'] ?? date('Y-m-d')) }}"
-                                class="civic-input mt-1.5"
-                            >
-                            @error('jatuh_tempo_stnk')
-                                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
-                            @enderror
-                        </div>
+                    <div>
+                        <label for="jatuh_tempo_stnk" class="block text-xs font-semibold text-[#191C1E]">Tanggal Jatuh Tempo STNK *</label>
+                        <input
+                            id="jatuh_tempo_stnk"
+                            name="jatuh_tempo_stnk"
+                            type="date"
+                            required
+                            value="{{ old('jatuh_tempo_stnk', $formInput['jatuh_tempo_stnk'] ?? date('Y-m-d')) }}"
+                            class="civic-input mt-1.5 font-mono"
+                        >
+                        @error('jatuh_tempo_stnk')
+                            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="pt-2">

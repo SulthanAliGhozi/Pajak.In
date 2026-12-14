@@ -8,18 +8,18 @@
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
-        <label for="jenis_kendaraan" class="block text-sm font-semibold text-[#0F172A]">Jenis Kendaraan *</label>
+        <label for="jenis_kendaraan" class="block text-xs font-semibold text-[#191C1E]">Jenis Kendaraan *</label>
         <select id="jenis_kendaraan" name="jenis_kendaraan" required class="civic-input mt-1.5">
             <option value="motor" @selected(old('jenis_kendaraan', $vehicle?->jenis_kendaraan ?? 'motor') === 'motor')>Sepeda Motor</option>
             <option value="mobil" @selected(old('jenis_kendaraan', $vehicle?->jenis_kendaraan) === 'mobil')>Mobil Penumpang / Barang</option>
         </select>
         @error('jenis_kendaraan')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 
     <div>
-        <label for="plat_nomor" class="block text-sm font-semibold text-[#0F172A]">Nomor Polisi (Plat Nomor) *</label>
+        <label for="plat_nomor" class="block text-xs font-semibold text-[#191C1E]">Nomor Polisi (Plat Nomor) *</label>
         <input
             id="plat_nomor"
             name="plat_nomor"
@@ -28,17 +28,17 @@
             required
             value="{{ old('plat_nomor', $vehicle?->plat_nomor) }}"
             placeholder="Contoh: D 4512 ABC"
-            class="civic-input mt-1.5 uppercase"
+            class="civic-input mt-1.5 font-mono uppercase"
         >
         @error('plat_nomor')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 </div>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
-        <label for="merek" class="block text-sm font-semibold text-[#0F172A]">Merek *</label>
+        <label for="merek" class="block text-xs font-semibold text-[#191C1E]">Merek *</label>
         <input
             id="merek"
             name="merek"
@@ -50,12 +50,12 @@
             class="civic-input mt-1.5"
         >
         @error('merek')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 
     <div>
-        <label for="model_kendaraan" class="block text-sm font-semibold text-[#0F172A]">Model / Tipe Kendaraan *</label>
+        <label for="model_kendaraan" class="block text-xs font-semibold text-[#191C1E]">Model / Tipe Kendaraan *</label>
         <input
             id="model_kendaraan"
             name="model_kendaraan"
@@ -67,14 +67,14 @@
             class="civic-input mt-1.5"
         >
         @error('model_kendaraan')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 </div>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
-        <label for="tahun_pembuatan" class="block text-sm font-semibold text-[#0F172A]">Tahun Pembuatan *</label>
+        <label for="tahun_pembuatan" class="block text-xs font-semibold text-[#191C1E]">Tahun Pembuatan *</label>
         <input
             id="tahun_pembuatan"
             name="tahun_pembuatan"
@@ -83,15 +83,15 @@
             max="{{ date('Y') + 1 }}"
             required
             value="{{ old('tahun_pembuatan', $vehicle?->tahun_pembuatan ?? (date('Y') - 1)) }}"
-            class="civic-input mt-1.5 tabular-nums"
+            class="civic-input mt-1.5 font-mono tabular-nums"
         >
         @error('tahun_pembuatan')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 
     <div>
-        <label for="kapasitas_cc" class="block text-sm font-semibold text-[#0F172A]">Kapasitas Mesin (CC) *</label>
+        <label for="kapasitas_cc" class="block text-xs font-semibold text-[#191C1E]">Kapasitas Mesin (CC) *</label>
         <input
             id="kapasitas_cc"
             name="kapasitas_cc"
@@ -100,18 +100,18 @@
             max="10000"
             required
             value="{{ old('kapasitas_cc', $vehicle?->kapasitas_cc ?? 150) }}"
-            class="civic-input mt-1.5 tabular-nums"
+            class="civic-input mt-1.5 font-mono tabular-nums"
         >
         @error('kapasitas_cc')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 </div>
 
-<div class="rounded-md border border-[#E2E8F0] bg-[#F4F6F9] p-4 space-y-3">
+<div class="stitch-panel p-4 space-y-3">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div class="flex-1">
-            <label for="njkb" class="block text-sm font-semibold text-[#0F172A]">NJKB dalam Rupiah (Opsional)</label>
+            <label for="njkb" class="block text-xs font-semibold text-[#191C1E]">NJKB dalam Rupiah (Opsional)</label>
             <input
                 id="njkb"
                 name="njkb"
@@ -119,31 +119,31 @@
                 min="1000000"
                 step="100000"
                 value="{{ old('njkb', $vehicle ? (int) $vehicle->njkb : '') }}"
-                placeholder="Kosongkan untuk estimasi otomatis atau klik tombol di kanan"
-                class="civic-input mt-1.5 tabular-nums"
+                placeholder="Kosongkan untuk estimasi otomatis"
+                class="civic-input mt-1.5 bg-white font-mono tabular-nums"
             >
         </div>
         <button
             type="button"
             data-njkb-lookup
             data-endpoint="{{ route('api.referensi.njkb') }}"
-            class="civic-btn-navy shrink-0 text-sm"
+            class="civic-btn-ink shrink-0 text-xs"
         >
-            Estimasi NJKB via API
+            Ambil Estimasi NJKB
         </button>
     </div>
-    <p class="text-xs text-[#475569]">
-        Jika dikosongkan, nilai NJKB otomatis diambil dari layanan referensi saat pendaftaran disimpan. Urutan kepemilikan kendaraan dihitung otomatis oleh sistem.
+    <p class="text-xs text-[#404849]">
+        Jika kosong, nilai NJKB otomatis diambil dari referensi saat disimpan. Urutan kepemilikan dihitung otomatis oleh sistem.
     </p>
-    <div id="njkb-lookup-status" role="status" aria-live="polite" class="hidden rounded border px-3 py-2 text-xs"></div>
+    <div id="njkb-lookup-status" role="status" aria-live="polite" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium"></div>
     @error('njkb')
-        <p class="text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+        <p class="text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
     @enderror
 </div>
 
 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
-        <label for="provinsi" class="block text-sm font-semibold text-[#0F172A]">Provinsi Terdaftar *</label>
+        <label for="provinsi" class="block text-xs font-semibold text-[#191C1E]">Provinsi Terdaftar *</label>
         <select id="provinsi" name="provinsi" required class="civic-input mt-1.5">
             <option value="">Pilih provinsi</option>
             @foreach ($provinces ?? [] as $prov)
@@ -157,34 +157,34 @@
             @endforeach
         </select>
         @error('provinsi')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 
     <div>
-        <label for="jatuh_tempo_stnk" class="block text-sm font-semibold text-[#0F172A]">Tanggal Jatuh Tempo STNK *</label>
+        <label for="jatuh_tempo_stnk" class="block text-xs font-semibold text-[#191C1E]">Tanggal Jatuh Tempo STNK *</label>
         <input
             id="jatuh_tempo_stnk"
             name="jatuh_tempo_stnk"
             type="date"
             required
             value="{{ old('jatuh_tempo_stnk', $vehicle?->jatuh_tempo_stnk?->format('Y-m-d')) }}"
-            class="civic-input mt-1.5"
+            class="civic-input mt-1.5 font-mono"
         >
         @error('jatuh_tempo_stnk')
-            <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+            <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
         @enderror
     </div>
 </div>
 
-<fieldset class="space-y-4 border-t border-[#E2E8F0] pt-5">
-    <legend class="text-sm font-bold text-[#0F2942]">
-        {{ $isEdit ? 'Perbarui Berkas (Opsional jika berkas lama masih sesuai, maks. 4 MB)' : 'Unggah Berkas Verifikasi (JPG, PNG, atau PDF, maks. 4 MB)' }}
+<fieldset class="space-y-4 border-t border-[#ECEEF0] pt-5">
+    <legend class="font-headline text-base font-semibold text-[#191C1E]">
+        {{ $isEdit ? 'Perbarui Berkas (Opsional, maks. 4 MB)' : 'Berkas Verifikasi (JPG, PNG, atau PDF, maks. 4 MB)' }}
     </legend>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="rounded-md border border-[#E2E8F0] bg-[#F4F6F9] p-4">
-            <label for="file_ktp" class="block text-sm font-semibold text-[#0F172A]">
+        <div class="stitch-panel p-4">
+            <label for="file_ktp" class="block text-xs font-semibold text-[#191C1E]">
                 {{ $isEdit ? 'Unggah Ulang KTP' : 'Foto / Scan KTP Pemilik *' }}
             </label>
             <input
@@ -194,18 +194,18 @@
                 accept=".jpg,.jpeg,.png,.pdf"
                 @if (!$isEdit) required @endif
                 data-file-preview="ktp-{{ $previewPrefix }}-preview"
-                class="mt-2 block w-full text-xs text-[#0F172A] file:mr-3 file:min-h-[44px] file:rounded file:border file:border-[#64748B] file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#0F2942]"
+                class="mt-2 block w-full text-xs text-[#191C1E] file:mr-3 file:min-h-[44px] file:rounded-full file:border file:border-[#D8DADC] file:bg-white file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#003A3E]"
             >
-            <p id="ktp-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#475569]">
+            <p id="ktp-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#404849]">
                 {{ $isEdit ? 'Kosongkan untuk mempertahankan berkas KTP sebelumnya.' : 'Belum ada berkas dipilih.' }}
             </p>
             @error('file_ktp')
-                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="rounded-md border border-[#E2E8F0] bg-[#F4F6F9] p-4">
-            <label for="file_stnk" class="block text-sm font-semibold text-[#0F172A]">
+        <div class="stitch-panel p-4">
+            <label for="file_stnk" class="block text-xs font-semibold text-[#191C1E]">
                 {{ $isEdit ? 'Unggah Ulang STNK' : 'Foto / Scan STNK Kendaraan *' }}
             </label>
             <input
@@ -215,13 +215,13 @@
                 accept=".jpg,.jpeg,.png,.pdf"
                 @if (!$isEdit) required @endif
                 data-file-preview="stnk-{{ $previewPrefix }}-preview"
-                class="mt-2 block w-full text-xs text-[#0F172A] file:mr-3 file:min-h-[44px] file:rounded file:border file:border-[#64748B] file:bg-white file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#0F2942]"
+                class="mt-2 block w-full text-xs text-[#191C1E] file:mr-3 file:min-h-[44px] file:rounded-full file:border file:border-[#D8DADC] file:bg-white file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#003A3E]"
             >
-            <p id="stnk-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#475569]">
+            <p id="stnk-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#404849]">
                 {{ $isEdit ? 'Kosongkan untuk mempertahankan berkas STNK sebelumnya.' : 'Belum ada berkas dipilih.' }}
             </p>
             @error('file_stnk')
-                <p class="mt-1 text-xs font-medium text-[#991B1B]">{{ $message }}</p>
+                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
             @enderror
         </div>
     </div>
