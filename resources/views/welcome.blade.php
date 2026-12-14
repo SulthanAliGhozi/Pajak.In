@@ -186,8 +186,12 @@
                             $provName = is_array($prov) ? ($prov['name'] ?? '') : (string) $prov;
                             $isDki = str_contains(strtoupper($provName), 'DKI JAKARTA');
                         @endphp
-                        <li class="truncate rounded-xl px-3 py-2 text-xs font-semibold {{ $isDki ? 'bg-[#DBE4E5] text-[#003A3E]' : 'bg-[#F2F4F6] text-[#191C1E]' }}">
-                            {{ $isDki ? 'DKI Jakarta (0% Opsen)' : ucwords(strtolower($provName)) }}
+                        <li>
+                            <a href="{{ route('kalkulator.index', ['provinsi' => $provName]) }}"
+                            class="flex items-center justify-between truncate rounded-xl px-3 py-2 text-xs font-semibold transition-colors {{ $isDki ? 'bg-[#DBE4E5] text-[#003A3E] hover:bg-[#003A3E] hover:text-white' : 'bg-[#F2F4F6] text-[#191C1E] hover:bg-[#003A3E] hover:text-white' }}">
+                                <span class="truncate">{{ $isDki ? 'DKI Jakarta (0% Opsen)' : ucwords(strtolower($provName)) }}</span>
+                                <span aria-hidden="true" class="ml-1 opacity-60">&rarr;</span>
+                            </a>
                         </li>
                     @endforeach
                 </ul>
