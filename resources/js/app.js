@@ -325,8 +325,48 @@ function initMidtransPayment() {
     });
 }
 
+function initLogoutConfirmationModal() {
+    const trigger = document.querySelector('[data-logout-trigger]');
+    const modal = document.getElementById('logout-confirm-modal');
+    if (!trigger || !modal) return;
+
+    const cancelButton = modal.querySelector('[data-logout-cancel]');
+
+    const openModal = () => {
+        if (typeof modal.showModal === 'function') {
+            if (!modal.open) modal.showModal();
+        } else {
+            modal.setAttribute('open', 'open');
+        }
+        cancelButton?.focus();
+    };
+
+    const closeModal = () => {
+        if (typeof modal.close === 'function') {
+            if (modal.open) modal.close();
+        } else {
+            modal.removeAttribute('open');
+            trigger.focus();
+        }
+    };
+
+    trigger.addEventListener('click', openModal);
+    cancelButton?.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    modal.addEventListener('close', () => {
+        trigger.focus();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
+    initLogoutConfirmationModal();
     initLoginPortalTabs();
     initLoadingForms();
     initFilePreviews();
