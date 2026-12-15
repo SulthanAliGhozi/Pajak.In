@@ -141,6 +141,88 @@
                     </button>
                 </div>
             </form>
+            
+            <section aria-labelledby="delete-account-heading" class="mt-6 rounded-xl border border-red-200 bg-white p-6 shadow-sm sm:p-8">
+                <div class="flex flex-col gap-1">
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-red-700">Zona Berbahaya</span>
+                    <h2 id="delete-account-heading" class="font-headline text-lg font-bold text-slate-900">
+                        Hapus Akun Permanen
+                    </h2>
+                    <p class="mt-1 text-sm leading-relaxed text-slate-600">
+                        Setelah akun dihapus, seluruh data profil, kendaraan, berkas unggahan, dan riwayat tagihan pajak akan dihapus secara permanen dan tidak dapat dipulihkan.
+                    </p>
+                </div>
+
+                <form id="delete-self-form" method="POST" action="{{ route('wp.profil.destroy') }}" class="mt-5 max-w-md space-y-4">
+                    @csrf
+                    @method('DELETE')
+
+                    <div>
+                        <label for="delete_password" class="block text-xs font-semibold text-slate-900">
+                            Konfirmasi Kata Sandi *
+                        </label>
+                        <input
+                            id="delete_password"
+                            name="password"
+                            type="password"
+                            required
+                            placeholder="Masukkan kata sandi saat ini"
+                            class="civic-input mt-1.5"
+                        >
+                        <p id="delete_password_error" class="mt-1 hidden text-xs font-medium text-red-700"></p>
+                        @error('password')
+                            <p class="mt-1 text-xs font-medium text-red-700">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button"
+                                data-modal-open="delete-self-modal"
+                                data-validate-form="delete-self-form"
+                                data-check-password-url="{{ route('wp.profil.check-password') }}"
+                                class="inline-flex items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-800">
+                            Hapus Akun Saya Permanen
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <dialog id="delete-self-modal"
+                    aria-labelledby="delete-self-modal-title"
+                    aria-describedby="delete-self-modal-desc"
+                    class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-transparent p-0 text-left shadow-xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-xs">
+                <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                    <div class="flex items-start gap-3.5">
+                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h2 id="delete-self-modal-title" class="font-headline text-lg font-bold text-slate-900">
+                                Konfirmasi Hapus Akun
+                            </h2>
+                            <p id="delete-self-modal-desc" class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                                Tindakan ini permanen. Semua data kendaraan dan tagihan pajak Anda akan ikut terhapus dan tidak bisa dikembalikan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+                        <button type="button"
+                                data-modal-close
+                                class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-300">
+                            Batal
+                        </button>
+                        <button type="submit"
+                                form="delete-self-form"
+                                data-loading-text="Menghapus akun..."
+                                class="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700">
+                            Ya, Hapus Akun
+                        </button>
+                    </div>
+                </div>
+            </dialog>
         </div>
     </div>
 @endsection

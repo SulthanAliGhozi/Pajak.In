@@ -7,9 +7,12 @@ namespace App\Http\Controllers\WajibPajak;
 use App\Contracts\RegionProviderInterface;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateProfileRequest;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 use Throwable;
 
@@ -63,5 +66,49 @@ class ProfileController extends Controller
                 ->withInput()
                 ->withErrors(['error' => 'Gagal memperbarui profil: '.$e->getMessage()]);
         }
+    }
+
+    public function destroy(Request $request): RedirectResponse
+    {
+        $request->validate([
+            'password' => ['required', 'current_password'],
+        ], [
+            'password.required' => 'Masukkan kata sandi Anda untuk mengonfirmasi penghapusan akun.',
+            'password.current_password' => 'Kata sandi yang Anda masukkan tidak sesuai.',
+        ]);
+
+        $user = $request->user();
+
+        Auth::logout();
+
+        $user->delete();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()
+            ->route('home')
+            ->with('success', 'Akun Anda beserta seluruh data terkait telah berhasil dihapus.');
+    }
+
+    public function checkPassword(Request $request): JsonResponse
+    {
+        $password = (string) $request->input('password', '');
+
+        if ($password === '') {
+            return response()->json([
+                'valid' => false,
+                'message' => 'Masukkan kata sandi Anda terlebih dahulu.',
+            ], 422);
+        }
+
+        if (!Hash::check($password, (string) $request->user()->password)) {
+            return response()->json([
+                'valid' => false,
+                'message' => 'Kata sandi yang Anda masukkan tidak sesuai.',
+            ], 422);
+        }
+
+        return response()->json(['valid' => true]);
     }
 }

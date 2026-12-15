@@ -20,6 +20,7 @@
             ['label' => 'Verifikasi', 'route' => 'petugas.verifikasi.index', 'active' => 'petugas.verifikasi.*', 'icon' => 'verify'],
             ['label' => 'Tagihan', 'route' => 'petugas.tagihan.index', 'active' => 'petugas.tagihan.*', 'icon' => 'bill'],
             ['label' => 'Kalkulator', 'route' => 'kalkulator.index', 'active' => 'kalkulator.*', 'icon' => 'calc'],
+            ['label' => 'Kelola Pengguna', 'route' => 'petugas.kelola-pengguna.index', 'active' => 'petugas.kelola-pengguna.*', 'icon' => 'kelola-pengguna'],
         ]
         : [
             ['label' => 'Ringkasan', 'route' => 'wp.dashboard', 'active' => 'wp.dashboard', 'icon' => 'home'],

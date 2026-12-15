@@ -363,6 +363,111 @@ function initLogoutConfirmationModal() {
         trigger.focus();
     });
 }
+function initConfirmModals() {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+    document.querySelectorAll('[data-modal-open]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const formId = btn.getAttribute('data-validate-form');
+            if (formId) {
+                const form = document.getElementById(formId);
+                if (form && !form.reportValidity()) {
+                    return;
+                }
+            }
+
+            const checkUrl = btn.getAttribute('data-check-password-url');
+            if (checkUrl) {
+                const passwordInput = document.getElementById('delete_password');
+                const errorText = document.getElementById('delete_password_error');
+                const originalHtml = btn.innerHTML;
+
+                if (errorText) {
+                    errorText.classList.add('hidden');
+                    errorText.textContent = '';
+                }
+
+                btn.disabled = true;
+                btn.textContent = 'Memeriksa sandi...';
+
+                try {
+                    const res = await fetch(checkUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Accept: 'application/json',
+                            'X-CSRF-TOKEN': csrfToken,
+                        },
+                        body: JSON.stringify({ password: passwordInput?.value || '' }),
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.valid) {
+                        if (errorText) {
+                            errorText.textContent = data.message || 'Kata sandi tidak sesuai.';
+                            errorText.classList.remove('hidden');
+                        }
+                        passwordInput?.focus();
+                        return;
+                    }
+                } catch {
+                    if (errorText) {
+                        errorText.textContent = 'Gagal memverifikasi kata sandi. Coba lagi.';
+                        errorText.classList.remove('hidden');
+                    }
+                    return;
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            }
+
+            const modalId = btn.getAttribute('data-modal-open');
+            const modal = modalId ? document.getElementById(modalId) : null;
+            if (modal && typeof modal.showModal === 'function') {
+                modal.showModal();
+            }
+        });
+    });
+
+    const deleteUserModal = document.getElementById('delete-user-modal');
+    const deleteUserForm = document.getElementById('delete-user-form');
+    const deleteUserName = document.getElementById('delete-user-modal-name');
+
+    if (deleteUserModal && deleteUserForm) {
+        document.querySelectorAll('[data-delete-user-trigger]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                deleteUserForm.action = btn.getAttribute('data-delete-url') || '';
+                if (deleteUserName) {
+                    deleteUserName.textContent = btn.getAttribute('data-user-name') || 'pengguna ini';
+                }
+                deleteUserModal.showModal();
+            });
+        });
+    }
+
+    const logoutModal = document.getElementById('logout-confirm-modal');
+    if (logoutModal) {
+        document.querySelectorAll('[data-logout-trigger]').forEach((btn) => {
+            btn.addEventListener('click', () => logoutModal.showModal());
+        });
+        logoutModal.querySelectorAll('[data-logout-cancel]').forEach((btn) => {
+            btn.addEventListener('click', () => logoutModal.close());
+        });
+    }
+
+    document.querySelectorAll('dialog').forEach((dialog) => {
+        dialog.querySelectorAll('[data-modal-close]').forEach((closeBtn) => {
+            closeBtn.addEventListener('click', () => dialog.close());
+        });
+
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
@@ -373,4 +478,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initNjkbLookup();
     initApplyReferenceNjkb();
     initMidtransPayment();
+    initConfirmModals();
 });
