@@ -9,6 +9,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
 use App\Http\Controllers\Petugas\PembayaranController as PetugasPembayaranController;
 use App\Http\Controllers\Petugas\TagihanController as PetugasTagihanController;
+use App\Http\Controllers\Petugas\UserController as PetugasUserController;
 use App\Http\Controllers\Petugas\VerifikasiController;
 use App\Http\Controllers\ReferensiApiController;
 use App\Http\Controllers\TaxCalculatorController;
@@ -47,6 +48,7 @@ Route::middleware(['auth', 'role:wajib_pajak'])
         Route::get('/dashboard', [WpDashboardController::class, 'index'])->name('dashboard');
         Route::get('/profil', [WpProfileController::class, 'edit'])->name('profil.edit');
         Route::put('/profil', [WpProfileController::class, 'update'])->name('profil.update');
+        Route::delete('/profil', [WpProfileController::class, 'destroy'])->name('profil.destroy');
         Route::resource('kendaraan', WpKendaraanController::class);
         Route::get('/tagihan', [WpTagihanController::class, 'index'])->name('tagihan.index');
         Route::get('/tagihan/{tagihan}', [WpTagihanController::class, 'show'])->name('tagihan.show');
@@ -57,6 +59,8 @@ Route::middleware(['auth', 'role:wajib_pajak'])
             ->name('tagihan.midtrans.sync');
         Route::get('/pembayaran/{pembayaran}/etbpkp', [WpPembayaranController::class, 'downloadEtbpkp'])
             ->name('pembayaran.etbpkp');
+        Route::post('/profil/cek-password', [WpProfileController::class, 'checkPassword'])
+            ->name('profil.check-password');
     });
 
 Route::middleware(['auth', 'role:petugas'])
@@ -73,4 +77,9 @@ Route::middleware(['auth', 'role:petugas'])
         Route::get('/tagihan', [PetugasTagihanController::class, 'index'])->name('tagihan.index');
         Route::get('/pembayaran/{pembayaran}/etbpkp', [PetugasPembayaranController::class, 'downloadEtbpkp'])
             ->name('pembayaran.etbpkp');
+
+        // Kelola Pengguna
+        Route::get('/kelola-pengguna', [PetugasUserController::class, 'index'])->name('kelola-pengguna.index');
+        Route::get('/kelola-pengguna/{user}', [PetugasUserController::class, 'show'])->name('kelola-pengguna.show');
+        Route::delete('/kelola-pengguna/{user}', [PetugasUserController::class, 'destroy'])->name('kelola-pengguna.destroy');
     });
