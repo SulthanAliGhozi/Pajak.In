@@ -108,10 +108,10 @@
     </div>
 </div>
 
-<div class="stitch-panel p-4 space-y-3">
+<div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div class="flex-1">
-            <label for="njkb" class="block text-xs font-semibold text-[#191C1E]">NJKB dalam Rupiah (Opsional)</label>
+            <label for="njkb" class="block text-xs font-semibold text-slate-900">NJKB dalam Rupiah (Opsional)</label>
             <input
                 id="njkb"
                 name="njkb"
@@ -127,7 +127,7 @@
             type="button"
             data-njkb-lookup
             data-endpoint="{{ route('api.referensi.njkb') }}"
-            class="civic-btn-ink shrink-0 text-xs"
+            class="inline-flex items-center justify-center bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2.5 rounded-lg shadow-sm text-xs transition shrink-0"
         >
             Ambil Estimasi NJKB
         </button>
@@ -177,14 +177,14 @@
     </div>
 </div>
 
-<fieldset class="space-y-4 border-t border-[#ECEEF0] pt-5">
-    <legend class="font-headline text-base font-semibold text-[#191C1E]">
+<fieldset class="space-y-4 border-t border-slate-200 pt-5">
+    <legend class="font-headline text-base font-semibold text-slate-900">
         {{ $isEdit ? 'Perbarui Berkas (Opsional, maks. 4 MB)' : 'Berkas Verifikasi (JPG, PNG, atau PDF, maks. 4 MB)' }}
     </legend>
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="stitch-panel p-4">
-            <label for="file_ktp" class="block text-xs font-semibold text-[#191C1E]">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <label for="file_ktp" class="block text-xs font-semibold text-slate-900">
                 {{ $isEdit ? 'Unggah Ulang KTP' : 'Foto / Scan KTP Pemilik *' }}
             </label>
             <input
@@ -194,18 +194,18 @@
                 accept=".jpg,.jpeg,.png,.pdf"
                 @if (!$isEdit) required @endif
                 data-file-preview="ktp-{{ $previewPrefix }}-preview"
-                class="mt-2 block w-full text-xs text-[#191C1E] file:mr-3 file:min-h-[44px] file:rounded-full file:border file:border-[#D8DADC] file:bg-white file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#003A3E]"
+                class="mt-2 block w-full text-xs text-slate-900 file:mr-3 file:rounded-lg file:border file:border-slate-300 file:bg-white file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-emerald-700 hover:file:bg-emerald-50"
             >
-            <p id="ktp-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#404849]">
+            <p id="ktp-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-slate-600">
                 {{ $isEdit ? 'Kosongkan untuk mempertahankan berkas KTP sebelumnya.' : 'Belum ada berkas dipilih.' }}
             </p>
             @error('file_ktp')
-                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
+                <p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
 
-        <div class="stitch-panel p-4">
-            <label for="file_stnk" class="block text-xs font-semibold text-[#191C1E]">
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <label for="file_stnk" class="block text-xs font-semibold text-slate-900">
                 {{ $isEdit ? 'Unggah Ulang STNK' : 'Foto / Scan STNK Kendaraan *' }}
             </label>
             <input
@@ -215,13 +215,13 @@
                 accept=".jpg,.jpeg,.png,.pdf"
                 @if (!$isEdit) required @endif
                 data-file-preview="stnk-{{ $previewPrefix }}-preview"
-                class="mt-2 block w-full text-xs text-[#191C1E] file:mr-3 file:min-h-[44px] file:rounded-full file:border file:border-[#D8DADC] file:bg-white file:px-4 file:py-2 file:text-xs file:font-semibold file:text-[#003A3E]"
+                class="mt-2 block w-full text-xs text-slate-900 file:mr-3 file:rounded-lg file:border file:border-slate-300 file:bg-white file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-emerald-700 hover:file:bg-emerald-50"
             >
-            <p id="stnk-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-[#404849]">
+            <p id="stnk-{{ $previewPrefix }}-preview" class="mt-1.5 text-xs text-slate-600">
                 {{ $isEdit ? 'Kosongkan untuk mempertahankan berkas STNK sebelumnya.' : 'Belum ada berkas dipilih.' }}
             </p>
             @error('file_stnk')
-                <p class="mt-1 text-xs font-medium text-[#BA1A1A]">{{ $message }}</p>
+                <p class="mt-1 text-xs font-medium text-red-600">{{ $message }}</p>
             @enderror
         </div>
     </div>

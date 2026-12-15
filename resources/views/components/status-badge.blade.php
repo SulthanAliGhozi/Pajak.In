@@ -7,11 +7,11 @@
     $normalized = strtolower(trim((string) $status));
 
     $styles = match ($normalized) {
-        'approved', 'lunas' => 'bg-[#DCFCE7] text-[#14532D]',
-        'rejected' => 'bg-[#FFDAD6] text-[#93000A]',
-        'belum_lunas', 'pending', 'fallback', 'local' => 'bg-[#FEF3C7] text-[#78350F]',
-        'api', 'pribadi', 'usaha' => 'bg-[#DBE4E5] text-[#003A3E]',
-        default => 'bg-[#ECEEF0] text-[#191C1E]',
+        'approved', 'lunas' => 'bg-emerald-100 text-emerald-800 border border-emerald-200',
+        'rejected' => 'bg-red-100 text-red-800 border border-red-200',
+        'belum_lunas', 'pending', 'fallback', 'local' => 'bg-amber-100 text-amber-800 border border-amber-200',
+        'api', 'pribadi', 'usaha' => 'bg-blue-100 text-blue-800 border border-blue-200',
+        default => 'bg-slate-100 text-slate-700 border border-slate-200',
     };
 
     $defaultLabel = match ($normalized) {

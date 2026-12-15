@@ -44,28 +44,39 @@
                     <x-brand-logo variant="dark" />
                 </a>
 
-                <nav aria-label="Navigasi portal" class="hidden lg:flex lg:items-center lg:gap-1">
+                <nav aria-label="Navigasi portal" class="hidden lg:flex lg:items-center lg:gap-1.5">
                     @foreach ($navItems as $item)
+                        @php
+                            $isActive = request()->routeIs($item['active']);
+                        @endphp
                         <a href="{{ route($item['route']) }}"
-                           class="inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2 text-sm transition-colors {{ request()->routeIs($item['active']) ? 'font-semibold text-[#003A3E] bg-[#DBE4E5]/45' : 'font-medium text-[#404849] hover:text-[#191C1E] hover:bg-[#F2F4F6]' }}"
-                           @if (request()->routeIs($item['active'])) aria-current="page" @endif>
+                           class="inline-flex items-center text-sm {{ $isActive ? 'bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-lg shadow-sm' : 'text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 px-3.5 py-2 rounded-lg transition font-medium' }}"
+                           @if ($isActive) aria-current="page" @endif>
                             {{ $item['label'] }}
                         </a>
                     @endforeach
                 </nav>
             </div>
 
-            <div class="flex items-center gap-3">
-                <div class="hidden text-right leading-tight sm:block">
-                    <p class="text-sm font-semibold text-[#191C1E]">{{ $currentUser?->name }}</p>
-                    <p class="text-xs text-[#404849]">{{ $roleLabel }}</p>
-                </div>
-                <form method="POST" action="{{ route('logout') }}" data-loading-submit>
-                    @csrf
-                    <button type="submit" data-loading-text="Keluar..." class="civic-btn-tonal px-4 py-2 text-xs">
-                        Keluar
-                    </button>
-                </form>
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                @auth
+                    <div class="text-right leading-tight min-w-0">
+                        <p class="truncate max-w-[120px] sm:max-w-[200px] text-xs sm:text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</p>
+                        <p class="truncate text-[11px] font-medium text-slate-500">{{ $roleLabel }}</p>
+                    </div>
+                @endauth
+                <button type="button"
+                        data-logout-trigger
+                        aria-haspopup="dialog"
+                        aria-controls="logout-confirm-modal"
+                        class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg shadow-sm flex items-center gap-2 text-xs sm:text-sm transition shrink-0">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M21 12H9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Keluar</span>
+                </button>
             </div>
         </div>
     </header>
@@ -94,9 +105,9 @@
                     $isActive = request()->routeIs($item['active']);
                 @endphp
                 <a href="{{ route($item['route']) }}"
-                   class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors {{ $isActive ? 'text-[#003A3E]' : 'text-[#404849]' }}"
+                   class="flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-semibold transition-colors {{ $isActive ? 'text-emerald-700' : 'text-slate-600 hover:text-emerald-700' }}"
                    @if ($isActive) aria-current="page" @endif>
-                    <span class="flex h-7 w-11 items-center justify-center rounded-full {{ $isActive ? 'bg-[#DBE4E5]' : '' }}">
+                    <span class="flex h-7 w-11 items-center justify-center rounded-lg {{ $isActive ? 'bg-emerald-700 text-white shadow-sm' : '' }}">
                         @switch($item['icon'])
                             @case('home')
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -138,5 +149,46 @@
             @endforeach
         </div>
     </nav>
+
+    <dialog id="logout-confirm-modal"
+            aria-labelledby="logout-modal-title"
+            aria-describedby="logout-modal-desc"
+            class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-transparent p-0 text-left shadow-xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-xs">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="flex items-start gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M21 12H9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h2 id="logout-modal-title" class="font-headline text-lg font-bold text-slate-900">
+                        Konfirmasi Keluar
+                    </h2>
+                    <p id="logout-modal-desc" class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                        Apakah Anda yakin ingin keluar dari akun Pajak.In?
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+                <button type="button"
+                        data-logout-cancel
+                        class="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-300">
+                    Batal
+                </button>
+                <form id="logout-form" method="POST" action="{{ route('logout') }}" data-loading-submit class="w-full sm:w-auto">
+                    @csrf
+                    <button type="submit"
+                            data-loading-text="Keluar..."
+                            class="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 sm:w-auto">
+                        Ya, Keluar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>
