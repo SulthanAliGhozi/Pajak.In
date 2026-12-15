@@ -18,17 +18,17 @@
         @endif
 
         <div class="mb-7">
-            <h1 class="font-headline text-2xl font-bold tracking-tight text-[#191C1E] sm:text-3xl">
+            <h1 class="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Kalkulator Simulasi PKB
             </h1>
-            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#404849]">
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-600">
                 Hitung estimasi Pajak Kendaraan Bermotor, Opsen 66%, Progresif, SWDKLLJ, dan denda keterlambatan sesuai peraturan 34 provinsi.
             </p>
         </div>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-            <section aria-labelledby="kalkulator-form-heading" class="stitch-card p-6 sm:p-7 lg:col-span-6">
-                <h2 id="kalkulator-form-heading" class="font-headline text-xl font-semibold text-[#191C1E]">Parameter Kendaraan</h2>
+            <section aria-labelledby="kalkulator-form-heading" class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-7 lg:col-span-6">
+                <h2 id="kalkulator-form-heading" class="font-headline text-xl font-semibold text-slate-900">Parameter Kendaraan</h2>
 
                 <form method="POST" action="{{ route('kalkulator.hitung') }}" class="mt-5 space-y-4" data-loading-submit>
                     @csrf
@@ -177,7 +177,7 @@
                     </div>
 
                     <div class="pt-2">
-                        <button type="submit" data-loading-text="Menghitung simulasi..." class="civic-btn-primary w-full">
+                        <button type="submit" data-loading-text="Menghitung simulasi..." class="inline-flex w-full items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-2.5 rounded-lg shadow-sm text-sm transition">
                             Hitung Simulasi Pajak
                         </button>
                     </div>
