@@ -3,7 +3,7 @@
 @section('title', 'Ubah Data Kendaraan ' . $kendaraan->plat_nomor)
 
 @section('content')
-    <div class="mx-auto max-w-3xl">
+    <div>
         <div class="mb-6">
             <h1 class="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Perbarui Data <span class="font-mono text-emerald-700">{{ $kendaraan->plat_nomor }}</span>

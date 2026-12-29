@@ -3,7 +3,7 @@
 @section('title', 'Daftarkan Kendaraan Baru')
 
 @section('content')
-    <div class="mx-auto max-w-3xl">
+    <div>
         <div class="mb-6">
             <h1 class="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Pendaftaran Kendaraan Baru</h1>
             <p class="mt-1 text-sm text-slate-600">

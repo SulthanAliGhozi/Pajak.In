@@ -3,7 +3,7 @@
 @section('title', 'Profil Wajib Pajak')
 
 @section('content')
-    <div class="mx-auto max-w-3xl">
+    <div>
         <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h1 class="font-headline text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Profil Wajib Pajak</h1>
@@ -16,8 +16,9 @@
             @endif
         </div>
 
-        <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-8">
-            <form method="POST" action="{{ route('wp.profil.update') }}" class="space-y-5" data-loading-submit>
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-8">
+                <form method="POST" action="{{ route('wp.profil.update') }}" class="space-y-5" data-loading-submit>
                 @csrf
                 @method('PUT')
 
@@ -140,9 +141,10 @@
                         Simpan Perubahan Profil
                     </button>
                 </div>
-            </form>
-            
-            <section aria-labelledby="delete-account-heading" class="mt-6 rounded-xl border border-red-200 bg-white p-6 shadow-sm sm:p-8">
+                </form>
+            </div>
+
+            <section aria-labelledby="delete-account-heading" class="rounded-xl border border-red-200 bg-white p-6 shadow-sm sm:p-7 lg:col-span-4">
                 <div class="flex flex-col gap-1">
                     <span class="font-mono text-xs font-bold uppercase tracking-wider text-red-700">Zona Berbahaya</span>
                     <h2 id="delete-account-heading" class="font-headline text-lg font-bold text-slate-900">
@@ -153,7 +155,7 @@
                     </p>
                 </div>
 
-                <form id="delete-self-form" method="POST" action="{{ route('wp.profil.destroy') }}" class="mt-5 max-w-md space-y-4">
+                <form id="delete-self-form" method="POST" action="{{ route('wp.profil.destroy') }}" class="mt-5 space-y-4">
                     @csrf
                     @method('DELETE')
 
@@ -186,8 +188,9 @@
                     </div>
                 </form>
             </section>
+        </div>
 
-            <dialog id="delete-self-modal"
+        <dialog id="delete-self-modal"
                     aria-labelledby="delete-self-modal-title"
                     aria-describedby="delete-self-modal-desc"
                     class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-0 bg-transparent p-0 text-left shadow-xl backdrop:bg-slate-900/50 backdrop:backdrop-blur-xs">
@@ -223,6 +226,5 @@
                     </div>
                 </div>
             </dialog>
-        </div>
     </div>
 @endsection

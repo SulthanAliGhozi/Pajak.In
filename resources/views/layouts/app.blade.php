@@ -39,7 +39,7 @@
     </a>
 
     <header class="sticky top-0 z-30 border-b border-[#ECEEF0] bg-white">
-        <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:py-3">
+        <div class="mx-auto flex w-full max-w-[1680px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8 xl:px-10 lg:py-3">
             <div class="flex items-center gap-7">
                 <a href="{{ $homeDashboard }}" class="inline-flex min-h-[44px] items-center rounded-xl">
                     <x-brand-logo variant="dark" />
@@ -83,14 +83,14 @@
     </header>
 
     <main id="main-content" class="flex-1">
-        <div class="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 lg:py-9">
+        <div class="mx-auto w-full max-w-[1680px] px-4 py-6 sm:px-6 lg:px-8 xl:px-10 lg:py-9">
             <x-alert-banner />
             @yield('content')
         </div>
     </main>
 
     <footer class="border-t border-[#ECEEF0] bg-[#F2F4F6]">
-        <div class="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-5 text-xs text-[#404849] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div class="mx-auto flex w-full max-w-[1680px] flex-col gap-2 px-4 py-5 text-xs text-[#404849] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 xl:px-10">
             <p>Pajak.In &middot; Portal Pajak Kendaraan Bermotor</p>
             <div class="flex items-center gap-5">
                 <a href="{{ route('home') }}" class="inline-flex min-h-[44px] items-center font-medium text-[#191C1E] hover:text-[#003A3E]">Beranda Publik</a>
@@ -100,7 +100,7 @@
     </footer>
 
     <nav aria-label="Navigasi bawah portal" class="fixed inset-x-0 bottom-0 z-40 border-t border-[#ECEEF0] bg-white/95 backdrop-blur-sm pb-[env(safe-area-inset-bottom)] lg:hidden">
-        <div class="mx-auto grid max-w-lg {{ $isPetugas ? 'grid-cols-4' : 'grid-cols-5' }} px-1.5 py-1.5">
+        <div class="mx-auto grid max-w-lg grid-cols-5 px-1.5 py-1.5">
             @foreach ($navItems as $item)
                 @php
                     $isActive = request()->routeIs($item['active']);
